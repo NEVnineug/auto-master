@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/montserrat-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/inter-cyr.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/main.css?v=20261211">
+<link rel="stylesheet" href="../../assets/css/main.css?v=20261211c">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"AutoRepair","name":"Auto Master","url":"https://auto-master.in.ua/","logo":"https://auto-master.in.ua/assets/img/logo.svg","image":"https://auto-master.in.ua/assets/img/team-1280.jpg","email":"info@auto-master.in.ua","telephone":"+380962992991","priceRange":"₴₴","address":{"@type":"PostalAddress","streetAddress":"вул. Квітуча, 20","addressLocality":"Київ","postalCode":"02000","addressCountry":"UA"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"20:00"}],"sameAs":["https://www.instagram.com/auto_master.in.ua/","https://www.facebook.com/automaster.in.ua","https://www.tiktok.com/@automasterua","https://www.youtube.com/@carmasterUA","https://t.me/stoautomaster"],"department":[{"@type":"AutoRepair","name":"Auto Master — Слюсарний цех","telephone":"+380962992991"},{"@type":"AutoRepair","name":"Auto Master — Кузовний ремонт","telephone":"+380674902878"}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://auto-master.in.ua/"},{"@type":"ListItem","position":2,"name":"Послуги","item":"https://auto-master.in.ua/poslugy/"},{"@type":"ListItem","position":3,"name":"Підмінне авто","item":"https://auto-master.in.ua/poslugy/pidminne-avto/"}]},{"@context":"https://schema.org","@type":"Service","name":"Підмінне авто на час ремонту","serviceType":"Підмінне авто","areaServed":"Київ","provider":{"@type":"AutoRepair","name":"Auto Master","telephone":"+380962992991","address":{"@type":"PostalAddress","streetAddress":"вул. Квітуча, 20","addressLocality":"Київ","addressCountry":"UA"}},"description":"Залишайтеся мобільними, поки ваше авто в ремонті: підмінний автомобіль на автоматі за 1000 грн/доба, мінімальний термін — 1 доба. Авто застраховані (КАСКО, автоцивілка)."}]</script>
 </head>
@@ -39,7 +39,7 @@
   </div>
 </div>
 <header class="header" id="header">
-  <div class="container header__inner">
+  <div class="container"><div class="header__inner">
     <a class="logo" href="../../" aria-label="Auto Master — на головну"><img src="../../assets/img/logo.svg" width="145" height="60" alt="Auto Master"></a>
     <nav class="nav" aria-label="Головне меню">
       <button class="nav__link js-mega-toggle" type="button" aria-expanded="false" aria-controls="mega" aria-current="page">Послуги<svg class="ico" aria-hidden="true"><use href="../../assets/img/icons.svg#chevron-down"/></svg></button><a class="nav__link" href="../../tsiny/">Ціни</a><a class="nav__link" href="../../pro-nas/">Про нас</a><a class="nav__link" href="../../blog/">Блог</a><a class="nav__link" href="../../kontakty/">Контакти</a>
@@ -50,9 +50,9 @@
       <button class="btn btn--primary btn--sm" type="button" data-book>Записатися</button>
       <button class="iconbtn burger js-drawer-open" type="button" aria-label="Відкрити меню" aria-controls="drawer" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="../../assets/img/icons.svg#menu"/></svg></button>
     </div>
-  </div>
+  </div></div>
   <div class="mega" id="mega" role="region" aria-label="Каталог послуг">
-    <div class="container mega__inner">
+    <div class="container"><div class="mega__inner">
       <div class="mega__aside">
         <span class="eyebrow">Каталог</span>
         <h2 class="h3">150+ послуг для вашого авто</h2>
@@ -75,7 +75,7 @@
           <a href="../../poslugy/#bezpeka">Відновлення безпеки<span>2</span></a><a href="../../poslugy/#inshi">Інші послуги<span>9</span></a><a href="../../poslugy/#elektromobili">Електромобілі<span>6</span></a><a href="../../poslugy/#pryhin">Пригін авто зі США<span>2</span></a>
         </div>
       </div>
-    </div>
+    </div></div>
   </div>
 </header>
 <div class="drawer" id="drawer" aria-hidden="true">
@@ -114,7 +114,8 @@
 </div>
 <main id="main">
 
-<section class="phero" aria-labelledby="svc-h1">
+<section class="phero phero--photo" aria-labelledby="svc-h1">
+  <div class="phero__media" aria-hidden="true"><img src="../../assets/img/photo/yard-560.webp" srcset="../../assets/img/photo/yard-960.webp 960w, ../../assets/img/photo/yard-560.webp 560w" sizes="(max-width:760px) 760px, 1280px" width="960" height="1280" alt="" fetchpriority="high" decoding="async"></div>
   <div class="container phero__inner">
     <nav class="crumbs" aria-label="Хлібні крихти"><a href="../../">Головна</a><svg class="ico" aria-hidden="true"><use href="../../assets/img/icons.svg#chevron-right"/></svg><a href="../../poslugy/">Послуги</a><svg class="ico" aria-hidden="true"><use href="../../assets/img/icons.svg#chevron-right"/></svg><span aria-current="page">Підмінне авто</span></nav>
     <div class="phero__grid">
@@ -201,6 +202,7 @@
       <h2 class="h2" id="inc-title">Чому це зручно</h2>
       
       <button class="btn btn--primary" type="button" data-book data-service="Підмінне авто" data-shop="slus">Записатися<svg class="ico btn__arrow" aria-hidden="true"><use href="../../assets/img/icons.svg#arrow-right"/></svg></button>
+      
     </div>
     <ol class="numlist"><li class="reveal"><div><b>Мобільність без перерви</b><p>Ви залишаєтесь на ходу, поки ваше авто в ремонті.</p></div></li><li class="reveal"><div><b>Доступна ціна</b><p>Оренда — 1000 грн за добу.</p></div></li><li class="reveal"><div><b>Прості умови</b><p>Мінімум документів і зрозумілі правила використання.</p></div></li><li class="reveal"><div><b>Комфортні авто</b><p>Сучасні, зручні та на автоматичній коробці передач.</p></div></li></ol>
   </div>
@@ -213,7 +215,7 @@
 <section class="section section--paper" aria-labelledby="cars-title">
   <div class="container">
     <div class="section-head"><div class="section-head__text"><span class="eyebrow">Автопарк</span><h2 class="h2" id="cars-title">Доступні авто</h2></div></div>
-    <div class="cars"><article class="car reveal" data-delay="0"><h3>VW Jetta MK6 USA</h3><dl><dt>Коробка передач</dt><dd>автомат</dd><dt>Паливо</dt><dd>бензин</dd><dt>Привід</dt><dd>передній</dd></dl><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span class="car__price">1000 грн/доба</span><button class="btn btn--primary btn--sm" type="button" data-book data-service="Підмінне авто: VW Jetta MK6 USA" data-shop="slus">Забронювати</button></div></article><article class="car reveal" data-delay="1"><h3>VW Passat B7 USA</h3><dl><dt>Коробка передач</dt><dd>автомат</dd><dt>Паливо</dt><dd>бензин</dd><dt>Привід</dt><dd>передній</dd></dl><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span class="car__price">1000 грн/доба</span><button class="btn btn--primary btn--sm" type="button" data-book data-service="Підмінне авто: VW Passat B7 USA" data-shop="slus">Забронювати</button></div></article></div>
+    <div class="cars"><article class="car car--photo reveal" data-delay="0"><div class="car__media"><img src="../../assets/img/photo/jetta-633.webp" srcset="../../assets/img/photo/jetta-633.webp 633w" sizes="(max-width:760px) 100vw, 600px" width="633" height="408" alt="VW Jetta MK6 USA" loading="lazy" decoding="async"></div><h3>VW Jetta MK6 USA</h3><dl><dt>Коробка передач</dt><dd>автомат</dd><dt>Паливо</dt><dd>бензин</dd><dt>Привід</dt><dd>передній</dd></dl><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span class="car__price">1000 грн/доба</span><button class="btn btn--primary btn--sm" type="button" data-book data-service="Підмінне авто: VW Jetta MK6 USA" data-shop="slus">Забронювати</button></div></article><article class="car car--photo reveal" data-delay="1"><div class="car__media"><img src="../../assets/img/photo/passat-634.webp" srcset="../../assets/img/photo/passat-634.webp 634w" sizes="(max-width:760px) 100vw, 600px" width="634" height="408" alt="VW Passat B7 USA" loading="lazy" decoding="async"></div><h3>VW Passat B7 USA</h3><dl><dt>Коробка передач</dt><dd>автомат</dd><dt>Паливо</dt><dd>бензин</dd><dt>Привід</dt><dd>передній</dd></dl><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span class="car__price">1000 грн/доба</span><button class="btn btn--primary btn--sm" type="button" data-book data-service="Підмінне авто: VW Passat B7 USA" data-shop="slus">Забронювати</button></div></article></div>
   </div>
 </section>
 <section class="section" aria-labelledby="cond-title">
@@ -368,6 +370,7 @@
         </div>
       </div>
     </div>
+    <div class="footer__mega" aria-hidden="true">Auto<span>Master</span></div>
     <div class="footer__bottom">
       <span>© 2026 Auto Master. Усі права захищені.</span>
       <nav aria-label="Юридична інформація"><a href="../../polityka-konfidentsiinosti/">Політика конфіденційності</a><a href="../../tsiny/">Ціни орієнтовні</a></nav>
@@ -444,6 +447,6 @@
   <div class="palette__results js-search-results" role="listbox" aria-label="Результати пошуку"></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="../../assets/js/main.js?v=20261211" defer></script>
+<script src="../../assets/js/main.js?v=20261211c" defer></script>
 </body>
 </html>

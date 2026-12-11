@@ -17,6 +17,7 @@ docs/                    готовий статичний сайт (виван�
   assets/css/main.css    дизайн-система й компоненти
   assets/js/main.js      меню, форми, маска телефону, запис, пошук, фільтри, карта, відео
   assets/fonts/          Montserrat і Inter (woff2, кирилиця + латиниця, self-hosted)
+  assets/img/photo/      реальні фото з оригінального сайту (WebP, кілька ширин для srcset)
   api/lead.php           приймач заявок (пошта + Telegram)
 ```
 

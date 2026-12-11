@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/montserrat-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/inter-cyr.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/main.css?v=20261211">
+<link rel="stylesheet" href="../../assets/css/main.css?v=20261211c">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"AutoRepair","name":"Auto Master","url":"https://auto-master.in.ua/","logo":"https://auto-master.in.ua/assets/img/logo.svg","image":"https://auto-master.in.ua/assets/img/team-1280.jpg","email":"info@auto-master.in.ua","telephone":"+380962992991","priceRange":"₴₴","address":{"@type":"PostalAddress","streetAddress":"вул. Квітуча, 20","addressLocality":"Київ","postalCode":"02000","addressCountry":"UA"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"20:00"}],"sameAs":["https://www.instagram.com/auto_master.in.ua/","https://www.facebook.com/automaster.in.ua","https://www.tiktok.com/@automasterua","https://www.youtube.com/@carmasterUA","https://t.me/stoautomaster"],"department":[{"@type":"AutoRepair","name":"Auto Master — Слюсарний цех","telephone":"+380962992991"},{"@type":"AutoRepair","name":"Auto Master — Кузовний ремонт","telephone":"+380674902878"}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://auto-master.in.ua/"},{"@type":"ListItem","position":2,"name":"Послуги","item":"https://auto-master.in.ua/poslugy/"},{"@type":"ListItem","position":3,"name":"Консьєрж-сервіс","item":"https://auto-master.in.ua/poslugy/konsierzh-servis/"}]},{"@context":"https://schema.org","@type":"Service","name":"Консьєрж-сервіс","serviceType":"Консьєрж-сервіс","areaServed":"Київ","provider":{"@type":"AutoRepair","name":"Auto Master","telephone":"+380962992991","address":{"@type":"PostalAddress","streetAddress":"вул. Квітуча, 20","addressLocality":"Київ","addressCountry":"UA"}},"description":"Заберемо ваш автомобіль за вказаною адресою, доставимо в сервіс, виконаємо діагностику чи ремонт і повернемо у зручний час і місце. Консьєрж-сервіс Auto Master."}]</script>
 </head>
@@ -39,7 +39,7 @@
   </div>
 </div>
 <header class="header" id="header">
-  <div class="container header__inner">
+  <div class="container"><div class="header__inner">
     <a class="logo" href="../../" aria-label="Auto Master — на головну"><img src="../../assets/img/logo.svg" width="145" height="60" alt="Auto Master"></a>
     <nav class="nav" aria-label="Головне меню">
       <button class="nav__link js-mega-toggle" type="button" aria-expanded="false" aria-controls="mega" aria-current="page">Послуги<svg class="ico" aria-hidden="true"><use href="../../assets/img/icons.svg#chevron-down"/></svg></button><a class="nav__link" href="../../tsiny/">Ціни</a><a class="nav__link" href="../../pro-nas/">Про нас</a><a class="nav__link" href="../../blog/">Блог</a><a class="nav__link" href="../../kontakty/">Контакти</a>
@@ -50,9 +50,9 @@
       <button class="btn btn--primary btn--sm" type="button" data-book>Записатися</button>
       <button class="iconbtn burger js-drawer-open" type="button" aria-label="Відкрити меню" aria-controls="drawer" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="../../assets/img/icons.svg#menu"/></svg></button>
     </div>
-  </div>
+  </div></div>
   <div class="mega" id="mega" role="region" aria-label="Каталог послуг">
-    <div class="container mega__inner">
+    <div class="container"><div class="mega__inner">
       <div class="mega__aside">
         <span class="eyebrow">Каталог</span>
         <h2 class="h3">150+ послуг для вашого авто</h2>
@@ -75,7 +75,7 @@
           <a href="../../poslugy/#bezpeka">Відновлення безпеки<span>2</span></a><a href="../../poslugy/#inshi">Інші послуги<span>9</span></a><a href="../../poslugy/#elektromobili">Електромобілі<span>6</span></a><a href="../../poslugy/#pryhin">Пригін авто зі США<span>2</span></a>
         </div>
       </div>
-    </div>
+    </div></div>
   </div>
 </header>
 <div class="drawer" id="drawer" aria-hidden="true">
@@ -114,7 +114,8 @@
 </div>
 <main id="main">
 
-<section class="phero" aria-labelledby="svc-h1">
+<section class="phero phero--photo" aria-labelledby="svc-h1">
+  <div class="phero__media" aria-hidden="true"><img src="../../assets/img/photo/b-used-720.webp" srcset="../../assets/img/photo/b-used-1280.webp 1280w, ../../assets/img/photo/b-used-720.webp 720w" sizes="(max-width:760px) 760px, 1280px" width="1280" height="720" alt="" fetchpriority="high" decoding="async"></div>
   <div class="container phero__inner">
     <nav class="crumbs" aria-label="Хлібні крихти"><a href="../../">Головна</a><svg class="ico" aria-hidden="true"><use href="../../assets/img/icons.svg#chevron-right"/></svg><a href="../../poslugy/">Послуги</a><svg class="ico" aria-hidden="true"><use href="../../assets/img/icons.svg#chevron-right"/></svg><span aria-current="page">Консьєрж-сервіс</span></nav>
     <div class="phero__grid">
@@ -201,6 +202,7 @@
       <h2 class="h2" id="inc-title">Як це працює</h2>
       <p class="lead">Умови передачі авто обговорюються індивідуально з консультантом. На час ремонту можемо запропонувати й підмінний автомобіль.</p>
       <button class="btn btn--primary" type="button" data-book data-service="Консьєрж-сервіс" data-shop="slus">Записатися<svg class="ico btn__arrow" aria-hidden="true"><use href="../../assets/img/icons.svg#arrow-right"/></svg></button>
+      <figure class="split__photo reveal"><img src="../../assets/img/photo/yard-560.webp" srcset="../../assets/img/photo/yard-960.webp 960w, ../../assets/img/photo/yard-560.webp 560w" sizes="(max-width:1060px) 100vw, 480px" width="960" height="1280" alt="" loading="lazy" decoding="async"></figure>
     </div>
     <ol class="numlist"><li class="reveal"><div><b>Приїжджаємо за авто</b><p>За вказаною вами адресою та у зручний час.</p></div></li><li class="reveal"><div><b>Доставляємо в сервіс</b><p>Автомобіль їде прямо в наш сервісний центр.</p></div></li><li class="reveal"><div><b>Огляд і ремонт</b><p>Проводимо діагностику та ремонт — за необхідності й після погодження.</p></div></li><li class="reveal"><div><b>Повертаємо авто</b><p>Привозимо після обслуговування в зручне для вас місце.</p></div></li></ol>
   </div>
@@ -222,7 +224,7 @@
 <section class="section section--dark" aria-labelledby="why-title">
   <div class="container">
     <div class="section-head"><div class="section-head__text"><span class="eyebrow">Чому ми</span><h2 class="h2" id="why-title">Переваги Auto Master</h2></div><button class="btn btn--primary" type="button" data-book data-service="Консьєрж-сервіс" data-shop="slus">Записатися</button></div>
-    <div class="bento"><article class="tile tile--dark tile--span3 reveal" data-delay="0" style="background:var(--ink-2);border-color:rgba(255,255,255,.08)"><svg class="ico" aria-hidden="true"><use href="../../assets/img/icons.svg#award"/></svg><h3>Економія часу</h3><p>Не потрібно самостійно везти авто до сервісу та чекати на місці.</p></article><article class="tile tile--dark tile--span3 reveal" data-delay="1" style="background:var(--ink-2);border-color:rgba(255,255,255,.08)"><svg class="ico" aria-hidden="true"><use href="../../assets/img/icons.svg#users"/></svg><h3>Зручність</h3><p>Майстри самі заберуть авто, доставлять до сервісу та повернуть після ремонту.</p></article><article class="tile tile--dark tile--span3 reveal" data-delay="0" style="background:var(--ink-2);border-color:rgba(255,255,255,.08)"><svg class="ico" aria-hidden="true"><use href="../../assets/img/icons.svg#shield"/></svg><h3>Гнучкість</h3><p>Не треба змінювати свої плани чи скасовувати важливі справи.</p></article><article class="tile tile--dark tile--span3 reveal" data-delay="1" style="background:var(--ink-2);border-color:rgba(255,255,255,.08)"><svg class="ico" aria-hidden="true"><use href="../../assets/img/icons.svg#check-circle"/></svg><h3>Спокій</h3><p>Усі організаційні питання беремо на себе.</p></article></div>
+    <div class="bento bento--plain"><article class="tile tile--dark tile--glass reveal" data-delay="0"><svg class="ico" aria-hidden="true"><use href="../../assets/img/icons.svg#award"/></svg><h3>Економія часу</h3><p>Не потрібно самостійно везти авто до сервісу та чекати на місці.</p></article><article class="tile tile--dark tile--glass reveal" data-delay="1"><svg class="ico" aria-hidden="true"><use href="../../assets/img/icons.svg#users"/></svg><h3>Зручність</h3><p>Майстри самі заберуть авто, доставлять до сервісу та повернуть після ремонту.</p></article><article class="tile tile--dark tile--glass reveal" data-delay="0"><svg class="ico" aria-hidden="true"><use href="../../assets/img/icons.svg#shield"/></svg><h3>Гнучкість</h3><p>Не треба змінювати свої плани чи скасовувати важливі справи.</p></article><article class="tile tile--dark tile--glass reveal" data-delay="1"><svg class="ico" aria-hidden="true"><use href="../../assets/img/icons.svg#check-circle"/></svg><h3>Спокій</h3><p>Усі організаційні питання беремо на себе.</p></article></div>
   </div>
 </section>
 
@@ -366,6 +368,7 @@
         </div>
       </div>
     </div>
+    <div class="footer__mega" aria-hidden="true">Auto<span>Master</span></div>
     <div class="footer__bottom">
       <span>© 2026 Auto Master. Усі права захищені.</span>
       <nav aria-label="Юридична інформація"><a href="../../polityka-konfidentsiinosti/">Політика конфіденційності</a><a href="../../tsiny/">Ціни орієнтовні</a></nav>
@@ -442,6 +445,6 @@
   <div class="palette__results js-search-results" role="listbox" aria-label="Результати пошуку"></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="../../assets/js/main.js?v=20261211" defer></script>
+<script src="../../assets/js/main.js?v=20261211c" defer></script>
 </body>
 </html>

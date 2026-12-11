@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/montserrat-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-cyr.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/main.css?v=20261211">
+<link rel="stylesheet" href="../assets/css/main.css?v=20261211c">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"AutoRepair","name":"Auto Master","url":"https://auto-master.in.ua/","logo":"https://auto-master.in.ua/assets/img/logo.svg","image":"https://auto-master.in.ua/assets/img/team-1280.jpg","email":"info@auto-master.in.ua","telephone":"+380962992991","priceRange":"₴₴","address":{"@type":"PostalAddress","streetAddress":"вул. Квітуча, 20","addressLocality":"Київ","postalCode":"02000","addressCountry":"UA"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"20:00"}],"sameAs":["https://www.instagram.com/auto_master.in.ua/","https://www.facebook.com/automaster.in.ua","https://www.tiktok.com/@automasterua","https://www.youtube.com/@carmasterUA","https://t.me/stoautomaster"],"department":[{"@type":"AutoRepair","name":"Auto Master — Слюсарний цех","telephone":"+380962992991"},{"@type":"AutoRepair","name":"Auto Master — Кузовний ремонт","telephone":"+380674902878"}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://auto-master.in.ua/"},{"@type":"ListItem","position":2,"name":"Про нас","item":"https://auto-master.in.ua/pro-nas/"}]}]</script>
 </head>
@@ -39,7 +39,7 @@
   </div>
 </div>
 <header class="header" id="header">
-  <div class="container header__inner">
+  <div class="container"><div class="header__inner">
     <a class="logo" href="../" aria-label="Auto Master — на головну"><img src="../assets/img/logo.svg" width="145" height="60" alt="Auto Master"></a>
     <nav class="nav" aria-label="Головне меню">
       <button class="nav__link js-mega-toggle" type="button" aria-expanded="false" aria-controls="mega">Послуги<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#chevron-down"/></svg></button><a class="nav__link" href="../tsiny/">Ціни</a><a class="nav__link" href="../pro-nas/" aria-current="page">Про нас</a><a class="nav__link" href="../blog/">Блог</a><a class="nav__link" href="../kontakty/">Контакти</a>
@@ -50,9 +50,9 @@
       <button class="btn btn--primary btn--sm" type="button" data-book>Записатися</button>
       <button class="iconbtn burger js-drawer-open" type="button" aria-label="Відкрити меню" aria-controls="drawer" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#menu"/></svg></button>
     </div>
-  </div>
+  </div></div>
   <div class="mega" id="mega" role="region" aria-label="Каталог послуг">
-    <div class="container mega__inner">
+    <div class="container"><div class="mega__inner">
       <div class="mega__aside">
         <span class="eyebrow">Каталог</span>
         <h2 class="h3">150+ послуг для вашого авто</h2>
@@ -75,7 +75,7 @@
           <a href="../poslugy/#bezpeka">Відновлення безпеки<span>2</span></a><a href="../poslugy/#inshi">Інші послуги<span>9</span></a><a href="../poslugy/#elektromobili">Електромобілі<span>6</span></a><a href="../poslugy/#pryhin">Пригін авто зі США<span>2</span></a>
         </div>
       </div>
-    </div>
+    </div></div>
   </div>
 </header>
 <div class="drawer" id="drawer" aria-hidden="true">
@@ -117,15 +117,19 @@
 <section class="phero" aria-labelledby="ab-h1">
   <div class="container phero__inner">
     <nav class="crumbs" aria-label="Хлібні крихти"><a href="../">Головна</a><svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#chevron-right"/></svg><span aria-current="page">Про нас</span></nav>
-    <div class="phero__grid" style="align-items:center">
-      <div class="phero__content on-dark">
-        <span class="eyebrow">Про автосервіс</span>
-        <h1 class="h1" id="ab-h1">Auto Master — мережа автосервісів, що будує довгі стосунки з клієнтами</h1>
-        <p class="lead">Ми прагнемо забезпечити кожного клієнта якісним обслуговуванням і професійним ремонтом. Гарантуємо прозорість, оперативність і високий рівень сервісу.</p>
-        <div class="hero__cta"><button class="btn btn--primary btn--lg" type="button" data-book>Записатися на сервіс</button><a class="btn btn--ghost btn--lg" href="../kontakty/">Контакти</a></div>
+    <div class="abhero">
+      <div class="abhero__top on-dark">
+        <div class="phero__content">
+          <span class="eyebrow">Про автосервіс</span>
+          <h1 class="h1" id="ab-h1">Auto Master — мережа автосервісів, що будує <span class="soft">довгі стосунки з клієнтами</span></h1>
+        </div>
+        <div class="abhero__side">
+          <p class="lead">Ми прагнемо забезпечити кожного клієнта якісним обслуговуванням і професійним ремонтом. Гарантуємо прозорість, оперативність і високий рівень сервісу.</p>
+          <div class="hero__cta"><button class="btn btn--primary btn--lg" type="button" data-book>Записатися на сервіс</button><a class="btn btn--glass btn--lg" href="../kontakty/">Контакти</a></div>
+        </div>
       </div>
-      <figure class="figure reveal" style="aspect-ratio:1279/755">
-        <picture><source type="image/webp" srcset="../assets/img/team-720.webp 720w, ../assets/img/team-1280.webp 1280w" sizes="(max-width:1060px) 100vw, 560px"><img src="../assets/img/team-1280.jpg" width="1280" height="755" alt="Команда Auto Master біля автоцентру на Троєщині" fetchpriority="high"></picture>
+      <figure class="figure abhero__fig">
+        <picture><source type="image/webp" srcset="../assets/img/team-720.webp 720w, ../assets/img/team-1280.webp 1280w" sizes="(max-width:1060px) 100vw, 1240px"><img src="../assets/img/team-1280.jpg" width="1280" height="755" alt="Команда Auto Master біля автоцентру на Троєщині" fetchpriority="high"></picture>
         <figcaption><svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#users"/></svg>Наша команда — понад 200 професіоналів</figcaption>
       </figure>
     </div>
@@ -146,6 +150,15 @@
     <div class="section-head"><div class="section-head__text"><span class="eyebrow">Цінності компанії</span><h2 class="h2" id="val-title">На чому тримається сервіс</h2></div></div>
     <div class="values">
       <article class="value reveal" data-delay="0"><svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#users"/></svg><h3>Команда</h3><p>Наш успіх — результат злагодженої роботи майстрів, консультантів і менеджерів.</p></article><article class="value reveal" data-delay="1"><svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#doc"/></svg><h3>Чесність</h3><p>Надаємо детальну інформацію про всі послуги та вартість робіт.</p></article><article class="value reveal" data-delay="2"><svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#coffee"/></svg><h3>Комфорт</h3><p>Онлайн-запис, швидке обслуговування та затишна зона очікування з ароматною кавою.</p></article><article class="value reveal" data-delay="0"><svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#trend"/></svg><h3>Розвиток</h3><p>Регулярно підвищуємо кваліфікацію, впроваджуємо новітні технології та стандарти.</p></article><article class="value reveal" data-delay="1"><svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#award"/></svg><h3>Якість</h3><p>Сучасне обладнання, якісні матеріали та гарантія на всі виконані роботи.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" aria-labelledby="gal-title">
+  <div class="container">
+    <div class="section-head"><div class="section-head__text"><span class="eyebrow">Фото</span><h2 class="h2" id="gal-title">Сервіс <span class="soft">зсередини</span></h2></div></div>
+    <div class="gallery">
+      <figure class="gallery__item gallery__item--1 reveal" data-delay="0"><img src="../assets/img/photo/engine-560.webp" srcset="../assets/img/photo/engine-900.webp 900w, ../assets/img/photo/engine-560.webp 560w" sizes="(max-width:760px) 100vw, 420px" width="900" height="1200" alt="Ремонт двигуна" loading="lazy" decoding="async"><figcaption>Ремонт двигуна</figcaption></figure><figure class="gallery__item gallery__item--2 reveal" data-delay="1"><img src="../assets/img/photo/diag-560.webp" srcset="../assets/img/photo/diag-960.webp 960w, ../assets/img/photo/diag-560.webp 560w" sizes="(max-width:760px) 100vw, 420px" width="960" height="960" alt="Діагностика" loading="lazy" decoding="async"><figcaption>Діагностика</figcaption></figure><figure class="gallery__item gallery__item--3 reveal" data-delay="2"><img src="../assets/img/photo/body-655.webp" srcset="../assets/img/photo/body-655.webp 655w" sizes="(max-width:760px) 100vw, 420px" width="655" height="491" alt="Кузовний ремонт" loading="lazy" decoding="async"><figcaption>Кузовний ремонт</figcaption></figure><figure class="gallery__item gallery__item--4 reveal" data-delay="0"><img src="../assets/img/photo/lift-560.webp" srcset="../assets/img/photo/lift-960.webp 960w, ../assets/img/photo/lift-560.webp 560w" sizes="(max-width:760px) 100vw, 420px" width="960" height="1280" alt="Роботи на підйомнику" loading="lazy" decoding="async"><figcaption>Роботи на підйомнику</figcaption></figure><figure class="gallery__item gallery__item--5 reveal" data-delay="1"><img src="../assets/img/photo/hood-560.webp" srcset="../assets/img/photo/hood-960.webp 960w, ../assets/img/photo/hood-560.webp 560w" sizes="(max-width:760px) 100vw, 420px" width="960" height="1280" alt="Обслуговування" loading="lazy" decoding="async"><figcaption>Обслуговування</figcaption></figure><figure class="gallery__item gallery__item--6 reveal" data-delay="2"><img src="../assets/img/photo/vag-560.webp" srcset="../assets/img/photo/vag-960.webp 960w, ../assets/img/photo/vag-560.webp 560w" sizes="(max-width:760px) 100vw, 420px" width="960" height="960" alt="Майстри мережі" loading="lazy" decoding="async"><figcaption>Майстри мережі</figcaption></figure>
     </div>
   </div>
 </section>
@@ -171,9 +184,13 @@
 <section class="section" aria-labelledby="b2b-title">
   <div class="container">
     <div class="promo reveal">
-      <div class="promo__price"><small>Для бізнесу</small>B2B</div>
-      <div><h2 id="b2b-title">Працюємо з фізичними та юридичними особами</h2><p>Великий, середній та малий бізнес довіряє нам обслуговування свого автопарку: планові ТО, ремонт, оригінальні запчастини, індивідуальний розрахунок.</p></div>
-      <a class="btn btn--primary" href="../poslugy/yurydychnym-osobam/">Умови для бізнесу<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-right"/></svg></a>
+      <div class="promo__body">
+        <div class="promo__price"><small>Для бізнесу</small>B2B</div>
+        <h2 id="b2b-title">Працюємо з фізичними та юридичними особами</h2>
+        <p>Великий, середній та малий бізнес довіряє нам обслуговування свого автопарку: планові ТО, ремонт, оригінальні запчастини, індивідуальний розрахунок.</p>
+        <div class="promo__cta"><a class="btn btn--primary" href="../poslugy/yurydychnym-osobam/">Умови для бізнесу<svg class="ico btn__arrow" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-right"/></svg></a></div>
+      </div>
+      <div class="promo__media" aria-hidden="true"><img src="../assets/img/photo/vag-560.webp" srcset="../assets/img/photo/vag-960.webp 960w, ../assets/img/photo/vag-560.webp 560w" sizes="(max-width:1060px) 100vw, 560px" width="960" height="960" alt="" loading="lazy" decoding="async"></div>
     </div>
   </div>
 </section>
@@ -279,6 +296,7 @@
         </div>
       </div>
     </div>
+    <div class="footer__mega" aria-hidden="true">Auto<span>Master</span></div>
     <div class="footer__bottom">
       <span>© 2026 Auto Master. Усі права захищені.</span>
       <nav aria-label="Юридична інформація"><a href="../polityka-konfidentsiinosti/">Політика конфіденційності</a><a href="../tsiny/">Ціни орієнтовні</a></nav>
@@ -355,6 +373,6 @@
   <div class="palette__results js-search-results" role="listbox" aria-label="Результати пошуку"></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="../assets/js/main.js?v=20261211" defer></script>
+<script src="../assets/js/main.js?v=20261211c" defer></script>
 </body>
 </html>

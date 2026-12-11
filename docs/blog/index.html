@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/montserrat-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-cyr.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/main.css?v=20261211">
+<link rel="stylesheet" href="../assets/css/main.css?v=20261211c">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"AutoRepair","name":"Auto Master","url":"https://auto-master.in.ua/","logo":"https://auto-master.in.ua/assets/img/logo.svg","image":"https://auto-master.in.ua/assets/img/team-1280.jpg","email":"info@auto-master.in.ua","telephone":"+380962992991","priceRange":"₴₴","address":{"@type":"PostalAddress","streetAddress":"вул. Квітуча, 20","addressLocality":"Київ","postalCode":"02000","addressCountry":"UA"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"20:00"}],"sameAs":["https://www.instagram.com/auto_master.in.ua/","https://www.facebook.com/automaster.in.ua","https://www.tiktok.com/@automasterua","https://www.youtube.com/@carmasterUA","https://t.me/stoautomaster"],"department":[{"@type":"AutoRepair","name":"Auto Master — Слюсарний цех","telephone":"+380962992991"},{"@type":"AutoRepair","name":"Auto Master — Кузовний ремонт","telephone":"+380674902878"}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://auto-master.in.ua/"},{"@type":"ListItem","position":2,"name":"Блог","item":"https://auto-master.in.ua/blog/"}]}]</script>
 </head>
@@ -39,7 +39,7 @@
   </div>
 </div>
 <header class="header" id="header">
-  <div class="container header__inner">
+  <div class="container"><div class="header__inner">
     <a class="logo" href="../" aria-label="Auto Master — на головну"><img src="../assets/img/logo.svg" width="145" height="60" alt="Auto Master"></a>
     <nav class="nav" aria-label="Головне меню">
       <button class="nav__link js-mega-toggle" type="button" aria-expanded="false" aria-controls="mega">Послуги<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#chevron-down"/></svg></button><a class="nav__link" href="../tsiny/">Ціни</a><a class="nav__link" href="../pro-nas/">Про нас</a><a class="nav__link" href="../blog/" aria-current="page">Блог</a><a class="nav__link" href="../kontakty/">Контакти</a>
@@ -50,9 +50,9 @@
       <button class="btn btn--primary btn--sm" type="button" data-book>Записатися</button>
       <button class="iconbtn burger js-drawer-open" type="button" aria-label="Відкрити меню" aria-controls="drawer" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#menu"/></svg></button>
     </div>
-  </div>
+  </div></div>
   <div class="mega" id="mega" role="region" aria-label="Каталог послуг">
-    <div class="container mega__inner">
+    <div class="container"><div class="mega__inner">
       <div class="mega__aside">
         <span class="eyebrow">Каталог</span>
         <h2 class="h3">150+ послуг для вашого авто</h2>
@@ -75,7 +75,7 @@
           <a href="../poslugy/#bezpeka">Відновлення безпеки<span>2</span></a><a href="../poslugy/#inshi">Інші послуги<span>9</span></a><a href="../poslugy/#elektromobili">Електромобілі<span>6</span></a><a href="../poslugy/#pryhin">Пригін авто зі США<span>2</span></a>
         </div>
       </div>
-    </div>
+    </div></div>
   </div>
 </header>
 <div class="drawer" id="drawer" aria-hidden="true">
@@ -114,7 +114,8 @@
 </div>
 <main id="main">
 
-<section class="phero" aria-labelledby="bl-h1">
+<section class="phero phero--photo" aria-labelledby="bl-h1">
+  <div class="phero__media" aria-hidden="true"><img src="../assets/img/photo/b-timing-720.webp" srcset="../assets/img/photo/b-timing-1280.webp 1280w, ../assets/img/photo/b-timing-720.webp 720w" sizes="(max-width:760px) 760px, 1280px" width="1280" height="720" alt="" fetchpriority="high" decoding="async"></div>
   <div class="container phero__inner">
     <nav class="crumbs" aria-label="Хлібні крихти"><a href="../">Головна</a><svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#chevron-right"/></svg><span aria-current="page">Блог</span></nav>
     <div class="phero__content on-dark"><span class="eyebrow">Блог</span><h1 class="h1" id="bl-h1">Блог для автолюбителів і професіоналів</h1><p class="lead" style="max-width:720px">Статті, поради щодо ремонту та корисна інформація для автомобілістів від майстрів Auto Master.</p></div>
@@ -126,76 +127,104 @@
       <button class="tab js-blog-filter" type="button" aria-pressed="true" aria-selected="true" data-cat="">Усі</button>
       <button class="tab js-blog-filter" type="button" aria-pressed="false" data-cat="Двигун">Двигун</button><button class="tab js-blog-filter" type="button" aria-pressed="false" data-cat="Корисні поради">Корисні поради</button><button class="tab js-blog-filter" type="button" aria-pressed="false" data-cat="Автоелектрика">Автоелектрика</button><button class="tab js-blog-filter" type="button" aria-pressed="false" data-cat="Ходова система">Ходова система</button><button class="tab js-blog-filter" type="button" aria-pressed="false" data-cat="Гальмівна система">Гальмівна система</button><button class="tab js-blog-filter" type="button" aria-pressed="false" data-cat="Шиномонтаж">Шиномонтаж</button><button class="tab js-blog-filter" type="button" aria-pressed="false" data-cat="Фарбування Кузова">Фарбування кузова</button><button class="tab js-blog-filter" type="button" aria-pressed="false" data-cat="Кузовний ремонт">Кузовний ремонт</button><button class="tab js-blog-filter" type="button" aria-pressed="false" data-cat="Полірування Кузова">Полірування кузова</button>
     </div>
-    <div class="posts"><a class="post reveal" data-delay="0" href="https://auto-master.in.ua/uk/skinuli-pomilku-a-check-engine-zagorivsya-znovu-chomu-stirannya-pomilok-ne-e-remontom/" data-cat="Двигун">
-  <span class="post__cat">Двигун</span>
-  <h3>Скинули помилку, а Check Engine загорівся знову: чому стирання помилок не є ремонтом</h3>
-  <p>Недорогий OBD-сканер, смартфон і кілька хвилин: лампа Check Engine згасла,…</p>
-  <span class="link-arrow">Читати статтю<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-up-right"/></svg></span>
+    <div class="posts"><a class="post post--feature reveal" data-delay="0" href="https://auto-master.in.ua/uk/skinuli-pomilku-a-check-engine-zagorivsya-znovu-chomu-stirannya-pomilok-ne-e-remontom/" data-cat="Двигун">
+  <div class="post__media"><img src="../assets/img/photo/b-checkengine-720.webp" srcset="../assets/img/photo/b-checkengine-1280.webp 1280w, ../assets/img/photo/b-checkengine-720.webp 720w" sizes="(max-width:760px) 100vw, 720px" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="post__cat">Двигун</span></div>
+  <div class="post__body">
+    <h3>Скинули помилку, а Check Engine загорівся знову: чому стирання помилок не є ремонтом</h3>
+    <p>Недорогий OBD-сканер, смартфон і кілька хвилин: лампа Check Engine згасла,…</p>
+    <span class="link-arrow">Читати статтю<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-up-right"/></svg></span>
+  </div>
 </a><a class="post reveal" data-delay="1" href="https://auto-master.in.ua/uk/yak-zalishiti-avto-na-nich-u-silniy-moroz-ruchnik-peredacha-dvirniki-i-dzerkala/" data-cat="Корисні поради">
-  <span class="post__cat">Корисні поради</span>
-  <h3>Як залишити авто на ніч у сильний мороз: ручник, передача, двірники і дзеркала</h3>
-  <p>Прогноз обіцяє мінус двадцять, а авто ночуватиме на вулиці. Вранці…</p>
-  <span class="link-arrow">Читати статтю<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-up-right"/></svg></span>
+  <div class="post__media"><img src="../assets/img/photo/b-frost-720.webp" srcset="../assets/img/photo/b-frost-1280.webp 1280w, ../assets/img/photo/b-frost-720.webp 720w" sizes="(max-width:760px) 100vw, 400px" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="post__cat">Корисні поради</span></div>
+  <div class="post__body">
+    <h3>Як залишити авто на ніч у сильний мороз: ручник, передача, двірники і дзеркала</h3>
+    <p>Прогноз обіцяє мінус двадцять, а авто ночуватиме на вулиці. Вранці…</p>
+    <span class="link-arrow">Читати статтю<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-up-right"/></svg></span>
+  </div>
 </a><a class="post reveal" data-delay="2" href="https://auto-master.in.ua/uk/pidigriv-sidin-i-kerma-ne-pratsyue-scho-pereviriti-pershim/" data-cat="Автоелектрика">
-  <span class="post__cat">Автоелектрика</span>
-  <h3>Підігрів сидінь і керма не працює: що перевірити першим</h3>
-  <p>Холодний ранок, ви сідаєте в авто, натискаєте кнопку підігріву, а…</p>
-  <span class="link-arrow">Читати статтю<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-up-right"/></svg></span>
+  <div class="post__media"><img src="../assets/img/photo/b-heat-720.webp" srcset="../assets/img/photo/b-heat-1280.webp 1280w, ../assets/img/photo/b-heat-720.webp 720w" sizes="(max-width:760px) 100vw, 400px" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="post__cat">Автоелектрика</span></div>
+  <div class="post__body">
+    <h3>Підігрів сидінь і керма не працює: що перевірити першим</h3>
+    <p>Холодний ранок, ви сідаєте в авто, натискаєте кнопку підігріву, а…</p>
+    <span class="link-arrow">Читати статтю<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-up-right"/></svg></span>
+  </div>
 </a><a class="post reveal" data-delay="0" href="https://auto-master.in.ua/uk/yak-pidgotuvati-hodovu-do-zimi-scho-pereviriti-v-pidvistsi-pered-morozami/" data-cat="Ходова система">
-  <span class="post__cat">Ходова система</span>
-  <h3>Як підготувати ходову до зими: що перевірити в підвісці перед морозами</h3>
-  <p>Восени більшість водіїв думає про зимові шини, омивач і акумулятор.…</p>
-  <span class="link-arrow">Читати статтю<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-up-right"/></svg></span>
+  <div class="post__media"><img src="../assets/img/photo/b-suspension-720.webp" srcset="../assets/img/photo/b-suspension-1280.webp 1280w, ../assets/img/photo/b-suspension-720.webp 720w" sizes="(max-width:760px) 100vw, 400px" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="post__cat">Ходова система</span></div>
+  <div class="post__body">
+    <h3>Як підготувати ходову до зими: що перевірити в підвісці перед морозами</h3>
+    <p>Восени більшість водіїв думає про зимові шини, омивач і акумулятор.…</p>
+    <span class="link-arrow">Читати статтю<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-up-right"/></svg></span>
+  </div>
 </a><a class="post reveal" data-delay="1" href="https://auto-master.in.ua/uk/yak-diznatisya-koli-minyali-remin-grm-yakscho-kupili-vzhivane-avto/" data-cat="Двигун">
-  <span class="post__cat">Двигун</span>
-  <h3>Як дізнатися, коли міняли ремінь ГРМ, якщо купили вживане авто</h3>
-  <p>Вживане авто вже у вас, документи оформлені, а в голові…</p>
-  <span class="link-arrow">Читати статтю<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-up-right"/></svg></span>
+  <div class="post__media"><img src="../assets/img/photo/b-timing-720.webp" srcset="../assets/img/photo/b-timing-1280.webp 1280w, ../assets/img/photo/b-timing-720.webp 720w" sizes="(max-width:760px) 100vw, 400px" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="post__cat">Двигун</span></div>
+  <div class="post__body">
+    <h3>Як дізнатися, коли міняли ремінь ГРМ, якщо купили вживане авто</h3>
+    <p>Вживане авто вже у вас, документи оформлені, а в голові…</p>
+    <span class="link-arrow">Читати статтю<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-up-right"/></svg></span>
+  </div>
 </a><a class="post reveal" data-delay="2" href="https://auto-master.in.ua/uk/chomu-vzimku-zbilshuetsya-galmivniy-shlyah-i-scho-v-samomu-avto-na-tse-vplivae/" data-cat="Гальмівна система">
-  <span class="post__cat">Гальмівна система</span>
-  <h3>Чому взимку збільшується гальмівний шлях і що в самому авто на це впливає</h3>
-  <p>Кожен водій знає, що взимку гальмувати потрібно раніше. Слизька дорога,…</p>
-  <span class="link-arrow">Читати статтю<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-up-right"/></svg></span>
+  <div class="post__media"><img src="../assets/img/photo/b-braking-720.webp" srcset="../assets/img/photo/b-braking-1280.webp 1280w, ../assets/img/photo/b-braking-720.webp 720w" sizes="(max-width:760px) 100vw, 400px" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="post__cat">Гальмівна система</span></div>
+  <div class="post__body">
+    <h3>Чому взимку збільшується гальмівний шлях і що в самому авто на це впливає</h3>
+    <p>Кожен водій знає, що взимку гальмувати потрібно раніше. Слизька дорога,…</p>
+    <span class="link-arrow">Читати статтю<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-up-right"/></svg></span>
+  </div>
 </a><a class="post reveal" data-delay="0" href="https://auto-master.in.ua/uk/vibratsiya-na-holostih-uzimku-vinni-opori-dviguna-chi-tse-normalna-robota-na-holodnu/" data-cat="Двигун">
-  <span class="post__cat">Двигун</span>
-  <h3>Вібрація на холостих узимку: винні опори двигуна чи це нормальна робота на холодну</h3>
-  <p>Морозний ранок, двигун завівся, і в салоні відчувається тремтіння: вібрує…</p>
-  <span class="link-arrow">Читати статтю<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-up-right"/></svg></span>
+  <div class="post__media"><img src="../assets/img/photo/b-mounts-720.webp" srcset="../assets/img/photo/b-mounts-1280.webp 1280w, ../assets/img/photo/b-mounts-720.webp 720w" sizes="(max-width:760px) 100vw, 400px" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="post__cat">Двигун</span></div>
+  <div class="post__body">
+    <h3>Вібрація на холостих узимку: винні опори двигуна чи це нормальна робота на холодну</h3>
+    <p>Морозний ранок, двигун завівся, і в салоні відчувається тремтіння: вібрує…</p>
+    <span class="link-arrow">Читати статтю<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-up-right"/></svg></span>
+  </div>
 </a><a class="post reveal" data-delay="1" href="https://auto-master.in.ua/uk/koleso-pislya-yami-yak-zrozumiti-chi-poshkodzheni-disk-abo-shina/" data-cat="Шиномонтаж">
-  <span class="post__cat">Шиномонтаж</span>
-  <h3>Колесо після ями: як зрозуміти, чи пошкоджені диск або шина</h3>
-  <p>Глибоку яму в темряві чи під водою помітити неможливо, і…</p>
-  <span class="link-arrow">Читати статтю<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-up-right"/></svg></span>
+  <div class="post__media"><img src="../assets/img/photo/b-pothole-720.webp" srcset="../assets/img/photo/b-pothole-1280.webp 1280w, ../assets/img/photo/b-pothole-720.webp 720w" sizes="(max-width:760px) 100vw, 400px" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="post__cat">Шиномонтаж</span></div>
+  <div class="post__body">
+    <h3>Колесо після ями: як зрозуміти, чи пошкоджені диск або шина</h3>
+    <p>Глибоку яму в темряві чи під водою помітити неможливо, і…</p>
+    <span class="link-arrow">Читати статтю<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-up-right"/></svg></span>
+  </div>
 </a><a class="post reveal" data-delay="2" href="https://auto-master.in.ua/uk/lampi-u-farah-chasto-peregorayut-chomu-tak-buvae-i-scho-pereviriti-v-elektritsi/" data-cat="Автоелектрика">
-  <span class="post__cat">Автоелектрика</span>
-  <h3>Лампи у фарах часто перегорають: чому так буває і що перевірити в електриці</h3>
-  <p>Нова лампа ближнього світла прослужила кілька тижнів і знову перегоріла.…</p>
-  <span class="link-arrow">Читати статтю<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-up-right"/></svg></span>
+  <div class="post__media"><img src="../assets/img/photo/b-bulbs-720.webp" srcset="../assets/img/photo/b-bulbs-1280.webp 1280w, ../assets/img/photo/b-bulbs-720.webp 720w" sizes="(max-width:760px) 100vw, 400px" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="post__cat">Автоелектрика</span></div>
+  <div class="post__body">
+    <h3>Лампи у фарах часто перегорають: чому так буває і що перевірити в електриці</h3>
+    <p>Нова лампа ближнього світла прослужила кілька тижнів і знову перегоріла.…</p>
+    <span class="link-arrow">Читати статтю<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-up-right"/></svg></span>
+  </div>
 </a><a class="post reveal" data-delay="0" href="https://auto-master.in.ua/uk/doglyad-za-lakofarbovim-pokrittyam-avto-vzimku/" data-cat="Корисні поради">
-  <span class="post__cat">Корисні поради</span>
-  <h3>Догляд за лакофарбовим покриттям авто взимку</h3>
-  <p>Зима для лакофарбового покриття автомобіля є одним із найважчих періодів року. Реагенти, пісок, лід, різкі перепади температур і щоденне чищення…</p>
-  <span class="link-arrow">Читати статтю<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-up-right"/></svg></span>
+  <div class="post__media"><img src="../assets/img/photo/b-wash-720.webp" srcset="../assets/img/photo/b-wash-1280.webp 1280w, ../assets/img/photo/b-wash-720.webp 720w" sizes="(max-width:760px) 100vw, 400px" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="post__cat">Корисні поради</span></div>
+  <div class="post__body">
+    <h3>Догляд за лакофарбовим покриттям авто взимку</h3>
+    <p>Зима для лакофарбового покриття автомобіля є одним із найважчих періодів року. Реагенти, пісок, лід, різкі перепади температур і щоденне чищення…</p>
+    <span class="link-arrow">Читати статтю<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-up-right"/></svg></span>
+  </div>
 </a><a class="post reveal" data-delay="1" href="https://auto-master.in.ua/uk/yak-diznatisya-chi-farbuvali-vzhivane-avto-pered-kupivleyu/" data-cat="Фарбування Кузова">
-  <span class="post__cat">Фарбування кузова</span>
-  <h3>Як дізнатися, чи фарбували вживане авто перед купівлею</h3>
-  <p>Купуючи вживаний автомобіль, кожен хоче знати його справжню історію. Продавець може казати, що машина «в рідній фарбі», але без перевірки це лише…</p>
-  <span class="link-arrow">Читати статтю<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-up-right"/></svg></span>
+  <div class="post__media"><img src="../assets/img/photo/b-used-720.webp" srcset="../assets/img/photo/b-used-1280.webp 1280w, ../assets/img/photo/b-used-720.webp 720w" sizes="(max-width:760px) 100vw, 400px" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="post__cat">Фарбування кузова</span></div>
+  <div class="post__body">
+    <h3>Як дізнатися, чи фарбували вживане авто перед купівлею</h3>
+    <p>Купуючи вживаний автомобіль, кожен хоче знати його справжню історію. Продавець може казати, що машина «в рідній фарбі», але без перевірки це лише…</p>
+    <span class="link-arrow">Читати статтю<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-up-right"/></svg></span>
+  </div>
 </a><a class="post reveal" data-delay="2" href="https://auto-master.in.ua/uk/krilo-chi-dveri-pislya-dtp-koli-vigidnishe-remontuvati-a-koli-minyati/" data-cat="Кузовний ремонт">
-  <span class="post__cat">Кузовний ремонт</span>
-  <h3>Крило чи двері після ДТП: коли вигідніше ремонтувати, а коли міняти</h3>
-  <p>Навіть після невеликої ДТП власник автомобіля стикається з питанням: ремонтувати пошкоджену деталь чи замінити її на нову. На перший погляд…</p>
-  <span class="link-arrow">Читати статтю<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-up-right"/></svg></span>
+  <div class="post__media"><img src="../assets/img/photo/b-crash-720.webp" srcset="../assets/img/photo/b-crash-1280.webp 1280w, ../assets/img/photo/b-crash-720.webp 720w" sizes="(max-width:760px) 100vw, 400px" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="post__cat">Кузовний ремонт</span></div>
+  <div class="post__body">
+    <h3>Крило чи двері після ДТП: коли вигідніше ремонтувати, а коли міняти</h3>
+    <p>Навіть після невеликої ДТП власник автомобіля стикається з питанням: ремонтувати пошкоджену деталь чи замінити її на нову. На перший погляд…</p>
+    <span class="link-arrow">Читати статтю<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-up-right"/></svg></span>
+  </div>
 </a><a class="post reveal" data-delay="0" href="https://auto-master.in.ua/uk/avto-pislya-farbuvannya-koli-mozhna-miti-poliruvati-i-zaizhdzhati-na-miyku/" data-cat="Полірування Кузова">
-  <span class="post__cat">Полірування кузова</span>
-  <h3>Авто після фарбування: коли можна мити, полірувати і заїжджати на мийку</h3>
-  <p>Після кузовного ремонту хочеться якнайшвидше повернути машині звичний вигляд і ритм: помити, заїхати на улюблену мийку, нанести віск чи захисне…</p>
-  <span class="link-arrow">Читати статтю<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-up-right"/></svg></span>
+  <div class="post__media"><img src="../assets/img/photo/b-polish-720.webp" srcset="../assets/img/photo/b-polish-1280.webp 1280w, ../assets/img/photo/b-polish-720.webp 720w" sizes="(max-width:760px) 100vw, 400px" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="post__cat">Полірування кузова</span></div>
+  <div class="post__body">
+    <h3>Авто після фарбування: коли можна мити, полірувати і заїжджати на мийку</h3>
+    <p>Після кузовного ремонту хочеться якнайшвидше повернути машині звичний вигляд і ритм: помити, заїхати на улюблену мийку, нанести віск чи захисне…</p>
+    <span class="link-arrow">Читати статтю<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-up-right"/></svg></span>
+  </div>
 </a><a class="post reveal" data-delay="1" href="https://auto-master.in.ua/uk/yak-pereviriti-yakist-farbuvannya-avto-na-yaki-defekti-divitisya/" data-cat="Фарбування Кузова">
-  <span class="post__cat">Фарбування кузова</span>
-  <h3>Як перевірити якість фарбування авто: на які дефекти дивитися</h3>
-  <p>Ви забираєте машину після кузовного ремонту, ключі в руці, хочеться швидше поїхати. Зрозуміло. Але витратьте кілька хвилин на огляд просто зараз.…</p>
-  <span class="link-arrow">Читати статтю<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-up-right"/></svg></span>
+  <div class="post__media"><img src="../assets/img/photo/b-paintcheck-720.webp" srcset="../assets/img/photo/b-paintcheck-1280.webp 1280w, ../assets/img/photo/b-paintcheck-720.webp 720w" sizes="(max-width:760px) 100vw, 400px" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="post__cat">Фарбування кузова</span></div>
+  <div class="post__body">
+    <h3>Як перевірити якість фарбування авто: на які дефекти дивитися</h3>
+    <p>Ви забираєте машину після кузовного ремонту, ключі в руці, хочеться швидше поїхати. Зрозуміло. Але витратьте кілька хвилин на огляд просто зараз.…</p>
+    <span class="link-arrow">Читати статтю<svg class="ico" aria-hidden="true"><use href="../assets/img/icons.svg#arrow-up-right"/></svg></span>
+  </div>
 </a></div>
   </div>
 </section>
@@ -301,6 +330,7 @@
         </div>
       </div>
     </div>
+    <div class="footer__mega" aria-hidden="true">Auto<span>Master</span></div>
     <div class="footer__bottom">
       <span>© 2026 Auto Master. Усі права захищені.</span>
       <nav aria-label="Юридична інформація"><a href="../polityka-konfidentsiinosti/">Політика конфіденційності</a><a href="../tsiny/">Ціни орієнтовні</a></nav>
@@ -377,6 +407,6 @@
   <div class="palette__results js-search-results" role="listbox" aria-label="Результати пошуку"></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="../assets/js/main.js?v=20261211" defer></script>
+<script src="../assets/js/main.js?v=20261211c" defer></script>
 </body>
 </html>

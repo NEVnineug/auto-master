@@ -14,7 +14,8 @@ const prices = read('prices.json');
 const catalogRaw = read('catalog.json');
 const reviewsRaw = read('reviews.json');
 const posts = read('posts.json');
-const ASSET_V = '20261211';
+posts.forEach((p, i) => { p.img = ['b-checkengine', 'b-frost', 'b-heat', 'b-suspension', 'b-timing', 'b-braking', 'b-mounts', 'b-pothole', 'b-bulbs', 'b-wash', 'b-used', 'b-crash', 'b-polish', 'b-paintcheck'][i]; });
+const ASSET_V = '20261211c';
 
 /* ------------------------------------------------------------------ */
 /* Site facts (all taken from the original site)                       */
@@ -136,6 +137,13 @@ const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').r
 const ic = (n, cls = '') => `<svg class="ico${cls ? ' ' + cls : ''}" aria-hidden="true"><use href="${R}assets/img/icons.svg#${n}"/></svg>`;
 const link = (p) => `${R}${p}`;
 const svcUrl = (slug) => link(`poslugy/${slug}/`);
+// Real photos from the original site (processed into assets/img/photo/<name>-<w>.webp)
+const PHOTOS = {"hero": [[1280, 1051], [760, 624]], "engine": [[900, 1200], [560, 747]], "body": [[655, 491]], "diag": [[960, 960], [560, 560]], "vag": [[960, 960], [560, 560]], "yard": [[960, 1280], [560, 747]], "lift": [[960, 1280], [560, 747]], "hood": [[960, 1280], [560, 747]], "paint": [[727, 491]], "dent": [[600, 399]], "b-checkengine": [[1280, 720], [720, 405]], "b-frost": [[1280, 720], [720, 405]], "b-heat": [[1280, 720], [720, 405]], "b-suspension": [[1280, 720], [720, 405]], "b-timing": [[1280, 720], [720, 405]], "b-braking": [[1280, 720], [720, 405]], "b-mounts": [[1280, 720], [720, 405]], "b-pothole": [[1280, 720], [720, 405]], "b-bulbs": [[1280, 720], [720, 405]], "b-wash": [[1280, 720], [720, 405]], "b-used": [[1280, 720], [720, 405]], "b-crash": [[1280, 720], [720, 405]], "b-polish": [[1280, 720], [720, 405]], "b-paintcheck": [[1280, 720], [720, 405]], "jetta": [[633, 408]], "passat": [[634, 408]]};
+const pic = (name, { alt = '', sizes = '100vw', cls = '', eager = false } = {}) => {
+  const v = PHOTOS[name];
+  const big = v[0];
+  return `<img${cls ? ` class="${cls}"` : ''} src="${R}assets/img/photo/${name}-${v[v.length - 1][0]}.webp" srcset="${v.map(([w]) => `${R}assets/img/photo/${name}-${w}.webp ${w}w`).join(', ')}" sizes="${sizes}" width="${big[0]}" height="${big[1]}" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+};
 const stars = (n = 5) => `<span class="stars" aria-label="Оцінка ${n} з 5">${ic('star').repeat(n)}</span>`;
 const initials = (n) => n.trim()[0].toUpperCase();
 const fmtDate = (d) => { const [y, m, dd] = d.split('-'); return `${dd}.${m}.${y}`; };
@@ -216,6 +224,27 @@ const leadCard = (opts = {}) => `<div class="leadcard">
   <div class="leadcard__alt"><span>Або напишіть нам:</span>${msgr(opts.shop || 'slus')}</div>
 </div>`;
 
+// compact one-line booking form (hero): shop + name + phone + submit
+function quickForm({ source = 'hero' } = {}) {
+  const id = `f${++formSeq}`;
+  return `<div class="js-lead-wrap qbook">
+  <div class="qbook__head"><b>Онлайн-запис</b><span class="leadcard__badge js-open-badge">08:00–20:00</span></div>
+  <form class="qbook__form js-lead" novalidate data-source="${source}" aria-label="Швидкий запис на сервіс">
+    <fieldset class="segmented qbook__shop" aria-label="Оберіть цех">
+      <input type="radio" name="shop" id="${id}-s" value="slus" checked><label for="${id}-s">Слюсарний<small>ремонт і ТО</small></label>
+      <input type="radio" name="shop" id="${id}-k" value="kuz"><label for="${id}-k">Кузовний<small>кузов, фарбування</small></label>
+    </fieldset>
+    <div class="field qbook__name"><label class="sr-only" for="${id}-n">Ім’я (необов’язково)</label><input class="input" id="${id}-n" name="name" type="text" autocomplete="given-name" placeholder="Ім’я" maxlength="60"></div>
+    <div class="field qbook__phone"><label class="sr-only" for="${id}-p">Телефон</label><input class="input js-phone" id="${id}-p" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+38 (0__) ___ __ __" required aria-describedby="${id}-pe"><span class="field__error" id="${id}-pe">Вкажіть номер повністю</span></div>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
+    <button class="btn btn--primary btn--lg qbook__submit" type="submit"><span class="btn__label">Записатися</span>${ic('arrow-right', 'btn__arrow')}</button>
+  </form>
+  <p class="qbook__note">Менеджер передзвонить і погодить час. Натискаючи кнопку, ви погоджуєтесь з <a href="${link('polityka-konfidentsiinosti/')}">політикою конфіденційності</a>.</p>
+  <div class="form-status form-status--ok" role="status" tabindex="-1"><h3>${ic('check-circle')}Заявку прийнято!</h3><p>Менеджер зателефонує вам найближчим часом, щоб погодити час візиту. Ми працюємо щоденно з 08:00 до 20:00.</p><div class="form-status__actions"><button type="button" class="btn btn--ghost btn--sm js-lead-reset">Надіслати ще одну заявку</button></div></div>
+  <div class="form-status form-status--fail" role="alert" tabindex="-1"><h3>${ic('alert')}Не вдалося надіслати заявку</h3><p>Схоже, зв’язок перервався. Зателефонуйте нам або напишіть у месенджер — відповімо одразу.</p><div class="form-status__actions"><a class="btn btn--primary btn--sm" href="tel:${SITE.shops.slus.tel}">${ic('phone')}Слюсарний цех</a><a class="btn btn--ghost btn--sm" href="tel:${SITE.shops.kuz.tel}">${ic('phone')}Кузовний цех</a></div>${msgr()}</div>
+</div>`;
+}
+
 /* ------------------------------------------------------------------ */
 /* Chrome: head, header, footer                                        */
 /* ------------------------------------------------------------------ */
@@ -244,7 +273,7 @@ function header(active) {
   </div>
 </div>
 <header class="header" id="header">
-  <div class="container header__inner">
+  <div class="container"><div class="header__inner">
     <a class="logo" href="${link('')}" aria-label="Auto Master — на головну"><img src="${R}assets/img/logo.svg" width="145" height="60" alt="Auto Master"></a>
     <nav class="nav" aria-label="Головне меню">
       ${NAV.map(([href, label, mega]) => mega
@@ -257,9 +286,9 @@ function header(active) {
       <button class="btn btn--primary btn--sm" type="button" ${bookAttrs()}>Записатися</button>
       <button class="iconbtn burger js-drawer-open" type="button" aria-label="Відкрити меню" aria-controls="drawer" aria-expanded="false">${ic('menu')}</button>
     </div>
-  </div>
+  </div></div>
   <div class="mega" id="mega" role="region" aria-label="Каталог послуг">
-    <div class="container mega__inner">
+    <div class="container"><div class="mega__inner">
       <div class="mega__aside">
         <span class="eyebrow">Каталог</span>
         <h2 class="h3">150+ послуг для вашого авто</h2>
@@ -282,7 +311,7 @@ function header(active) {
           ${catalog.filter((c) => c.shop === 'slus').slice(11).map((c) => `<a href="${link('poslugy/')}#${c.slug}">${c.title}<span>${c.items.length}</span></a>`).join('')}
         </div>
       </div>
-    </div>
+    </div></div>
   </div>
 </header>
 <div class="drawer" id="drawer" aria-hidden="true">
@@ -347,6 +376,7 @@ function footer() {
         </div>
       </div>
     </div>
+    <div class="footer__mega" aria-hidden="true">Auto<span>Master</span></div>
     <div class="footer__bottom">
       <span>© ${new Date().getFullYear()} Auto Master. Усі права захищені.</span>
       <nav aria-label="Юридична інформація"><a href="${link('polityka-konfidentsiinosti/')}">Політика конфіденційності</a><a href="${link('tsiny/')}">Ціни орієнтовні</a></nav>
@@ -573,59 +603,59 @@ function homePage() {
   const faq = HOME_FAQ.map(([q, a]) => [q, a.replaceAll('{R}', R)]);
   const body = `
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero__grid" aria-hidden="true"></div>
-  <img class="hero__car" src="${R}assets/img/car-line.svg" alt="" aria-hidden="true" width="1500" height="280">
-  <div class="hero__road" aria-hidden="true"></div>
+  <div class="hero__media" aria-hidden="true">${pic('hero', { eager: true, sizes: '(max-width:760px) 760px, 1280px' })}</div>
   <div class="container hero__inner">
     <div class="hero__content on-dark">
-      <span class="brandpill" aria-label="Слюсарний і кузовний цех"><span>Слюсарний</span><span>Кузовний</span></span>
+      <div class="hero__kicker"><span class="brandpill" aria-label="Слюсарний і кузовний цех"><span>Слюсарний</span><span>Кузовний</span></span><span class="hero__status"><span class="topbar__dot js-open-dot"></span><span class="js-open-text">${SITE.hours}</span></span></div>
       <h1 class="h1 hero__title" id="hero-title">Ремонт і обслуговування авто <span class="pill">у Києві</span></h1>
       <p class="lead">Спеціалізуємося на VAG і преміальних марках, обслуговуємо multi-brand. Діагностика та кошторис — до початку робіт, гарантія — на всі роботи.</p>
       <div class="hero__cta">
         <button class="btn btn--primary btn--lg" type="button" ${bookAttrs()}>Записатися на сервіс${ic('arrow-right', 'btn__arrow')}</button>
-        <a class="btn btn--ghost btn--lg" href="tel:${s.slus.tel}">${ic('phone')}${s.slus.phone}</a>
-      </div>
-      <div class="hero__facts">
-        <div class="hero__fact">${ic('star')}<div><b>4.9 з 5</b><small>середній рейтинг клієнтів</small></div></div>
-        <div class="hero__fact">${ic('clock')}<div><b>7 днів</b><small>на тиждень, 08:00–20:00</small></div></div>
-        <div class="hero__fact">${ic('shield')}<div><b>Гарантія</b><small>на всі виконані роботи</small></div></div>
+        <a class="btn btn--glass btn--lg" href="tel:${s.slus.tel}">${ic('phone')}${s.slus.phone}</a>
       </div>
     </div>
-    <div class="reveal">${leadCard({ source: 'hero', title: 'Запис на сервіс', sub: 'Передзвонимо й погодимо зручний час' })}</div>
+    <aside class="hero__rating on-dark" aria-label="Рейтинг">
+      <b class="num">4.9</b><div>${stars()}<small>середній рейтинг клієнтів</small></div>
+    </aside>
+    <div class="hero__book">${quickForm({ source: 'hero' })}</div>
   </div>
 </section>
 
-<div class="container trust" aria-label="Наші переваги">
-  <div class="trust__inner">
+<section class="trust" aria-label="Наші переваги">
+  <div class="container trust__inner">
     <div class="trust__item"><span class="trust__icon">${ic('award')}</span><div><b>VAG + multi-brand</b><span>а також гібриди HEV, mHEV, PHEV</span></div></div>
     <div class="trust__item"><span class="trust__icon">${ic('doc')}</span><div><b>Кошторис до ремонту</b><span>і документи на виконані роботи</span></div></div>
     <div class="trust__item"><span class="trust__icon">${ic('check-circle')}</span><div><b>Оригінал і аналоги</b><span>на вибір — за якістю та ціною</span></div></div>
-    <div class="trust__item"><span class="trust__icon">${ic('car')}</span><div><b>Підмінне авто</b><span>1000 грн/доба на час ремонту</span></div></div>
+    <div class="trust__item"><span class="trust__icon">${ic('clock')}</span><div><b>Щодня 08:00–20:00</b><span>без вихідних</span></div></div>
   </div>
-</div>
+</section>
 
 <section class="section" aria-labelledby="shops-title">
   <div class="container">
     <div class="section-head">
-      <div class="section-head__text"><span class="eyebrow">Два цехи · одна адреса</span><h2 class="h2" id="shops-title">Звертайтеся напряму до потрібних майстрів</h2></div>
-      <p class="lead" style="max-width:420px">У кожного цеху — свій телефон і своя команда. Так ви швидше отримаєте відповідь по суті.</p>
+      <div class="section-head__text"><span class="eyebrow">Два цехи · одна адреса</span><h2 class="h2" id="shops-title">Звертайтеся напряму <span class="soft">до потрібних майстрів</span></h2></div>
+      <p class="lead" style="max-width:400px">У кожного цеху — свій телефон і своя команда. Так ви швидше отримаєте відповідь по суті.</p>
     </div>
     <div class="shops">
       <article class="shop shop--mech reveal">
-        <span class="shop__tag">${ic('wrench')}Слюсарний цех</span>
-        <h3>ТО, діагностика, двигун, ходова та електрика</h3>
-        <p>Регламентне обслуговування, складна діагностика та ремонт вузлів — від заміни оливи до капремонту двигуна й DSG.</p>
-        <ul class="shop__list">${['Технічне обслуговування', 'Діагностика авто', 'Двигун і ГРМ', 'Ходова та кермо', 'АКПП, МКПП, DSG', 'Автоелектрика і прошивка', 'Кондиціонер і опалення', 'Шиномонтаж і мийка'].map((t) => `<li>${ic('check')}${t}</li>`).join('')}</ul>
-        <div class="shop__foot"><a class="shop__phone" href="tel:${s.slus.tel}">${s.slus.phone}</a><button class="btn btn--primary btn--sm" type="button" ${bookAttrs('', 'slus')}>Записатися</button></div>
-        <svg class="shop__bg" viewBox="0 0 24 24" aria-hidden="true"><use href="${R}assets/img/icons.svg#wrench"/></svg>
+        <div class="shop__media" aria-hidden="true">${pic('engine', { sizes: '(max-width:760px) 100vw, 620px' })}</div>
+        <div class="shop__body">
+          <span class="shop__tag">${ic('wrench')}Слюсарний цех</span>
+          <h3>ТО, діагностика, двигун, ходова та електрика</h3>
+          <p>Регламентне обслуговування, складна діагностика та ремонт вузлів — від заміни оливи до капремонту двигуна й DSG.</p>
+          <ul class="shop__list">${['Технічне обслуговування', 'Діагностика авто', 'Двигун і ГРМ', 'Ходова та кермо', 'АКПП, МКПП, DSG', 'Автоелектрика і прошивка', 'Кондиціонер і опалення', 'Шиномонтаж і мийка'].map((t) => `<li>${t}</li>`).join('')}</ul>
+          <div class="shop__foot"><a class="shop__phone" href="tel:${s.slus.tel}"><small>Телефон цеху</small>${s.slus.phone}</a><button class="btn btn--primary" type="button" ${bookAttrs('', 'slus')}>Записатися${ic('arrow-right', 'btn__arrow')}</button></div>
+        </div>
       </article>
       <article class="shop shop--body reveal" data-delay="1">
-        <span class="shop__tag">${ic('carbody')}Кузовний цех</span>
-        <h3>Кузов, фарбування та відновлення після ДТП</h3>
-        <p>Рихтування, геометрія кузова, зварювання, ремонт пластику, фарбування у спеціальних боксах і полірування.</p>
-        <ul class="shop__list">${['Кузовний ремонт', 'Відновлення після ДТП', 'Фарбування авто', 'Полірування', 'Ремонт бампера і пластику', 'Відновлення фар', 'Ремонт авто зі США', 'Детейлінг'].map((t) => `<li>${ic('check')}${t}</li>`).join('')}</ul>
-        <div class="shop__foot"><a class="shop__phone" href="tel:${s.kuz.tel}">${s.kuz.phone}</a><button class="btn btn--light btn--sm" type="button" ${bookAttrs('', 'kuz')}>Записатися</button></div>
-        <svg class="shop__bg" viewBox="0 0 24 24" aria-hidden="true"><use href="${R}assets/img/icons.svg#carbody"/></svg>
+        <div class="shop__media" aria-hidden="true">${pic('body', { sizes: '(max-width:760px) 100vw, 620px' })}</div>
+        <div class="shop__body">
+          <span class="shop__tag">${ic('carbody')}Кузовний цех</span>
+          <h3>Кузов, фарбування та відновлення після ДТП</h3>
+          <p>Рихтування, геометрія кузова, зварювання, ремонт пластику, фарбування у спеціальних боксах і полірування.</p>
+          <ul class="shop__list">${['Кузовний ремонт', 'Відновлення після ДТП', 'Фарбування авто', 'Полірування', 'Ремонт бампера і пластику', 'Відновлення фар', 'Ремонт авто зі США', 'Детейлінг'].map((t) => `<li>${t}</li>`).join('')}</ul>
+          <div class="shop__foot"><a class="shop__phone" href="tel:${s.kuz.tel}"><small>Телефон цеху</small>${s.kuz.phone}</a><button class="btn btn--light" type="button" ${bookAttrs('', 'kuz')}>Записатися${ic('arrow-right', 'btn__arrow')}</button></div>
+        </div>
       </article>
     </div>
   </div>
@@ -638,47 +668,52 @@ function homePage() {
       <a class="btn btn--ghost" href="${link('poslugy/')}">Усі 150+ послуг${ic('arrow-right')}</a>
     </div>
     <div class="board">
-      <div class="board__col reveal"><h3>Слюсарний цех <a href="tel:${s.slus.tel}">${ic('phone')}${s.slus.phone}</a></h3>${BOARD.slus.map((r) => boardRow(r, 'slus')).join('')}</div>
-      <div class="board__col reveal" data-delay="1"><h3>Кузовний цех <a href="tel:${s.kuz.tel}">${ic('phone')}${s.kuz.phone}</a></h3>${BOARD.kuz.map((r) => boardRow(r, 'kuz')).join('')}</div>
+      <div class="board__col reveal"><h3><span>${ic('wrench')}Слюсарний цех</span><a href="tel:${s.slus.tel}">${ic('phone')}${s.slus.phone}</a></h3>${BOARD.slus.map((r) => boardRow(r, 'slus')).join('')}</div>
+      <div class="board__col reveal" data-delay="1"><h3><span>${ic('carbody')}Кузовний цех</span><a href="tel:${s.kuz.tel}">${ic('phone')}${s.kuz.phone}</a></h3>${BOARD.kuz.map((r) => boardRow(r, 'kuz')).join('')}</div>
     </div>
-    <div class="promo reveal" style="margin-top:48px">
-      <div class="promo__price"><small>Перед купівлею авто</small>2000<span>грн</span></div>
-      <div><h2>Комплексна діагностика авто</h2><p>Бажаєте купити або продати авто? Обов’язково запишіться на попередню діагностику: двигун, коробка, ходова, гальма, електроніка, кузов і ЛФП.</p></div>
-      <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn btn--primary" type="button" ${bookAttrs('Комплексна діагностика перед купівлею', 'slus')}>Записатися</button><a class="btn btn--ghost" href="${svcUrl('kompleksna-diahnostyka')}" style="color:#fff;border-color:rgba(255,255,255,.25)">Що перевіряємо</a></div>
+    <div class="promo reveal">
+      <div class="promo__body">
+        <div class="promo__price"><small>Перед купівлею авто</small>2000<span>грн</span></div>
+        <h2>Комплексна діагностика авто</h2>
+        <p>Бажаєте купити або продати авто? Обов’язково запишіться на попередню діагностику: двигун, коробка, ходова, гальма, електроніка, кузов і ЛФП.</p>
+        <div class="promo__cta"><button class="btn btn--primary" type="button" ${bookAttrs('Комплексна діагностика перед купівлею', 'slus')}>Записатися${ic('arrow-right', 'btn__arrow')}</button><a class="btn btn--glass" href="${svcUrl('kompleksna-diahnostyka')}">Що перевіряємо</a></div>
+      </div>
+      <div class="promo__media" aria-hidden="true">${pic('diag', { sizes: '(max-width:1060px) 100vw, 560px' })}</div>
     </div>
   </div>
 </section>
 
-<section class="section" aria-labelledby="how-title">
+<section class="section section--dark section--grain" aria-labelledby="how-title">
   <div class="container">
-    <div class="section-head"><div class="section-head__text"><span class="eyebrow">Як ми працюємо</span><h2 class="h2" id="how-title">Прозоро на кожному етапі</h2></div><p class="lead" style="max-width:420px">Жодних «зайвих» ремонтів: ви знаєте, що робимо і скільки це коштує, ще до початку робіт.</p></div>
+    <div class="section-head"><div class="section-head__text"><span class="eyebrow">Як ми працюємо</span><h2 class="h2" id="how-title">Прозоро <span class="soft">на кожному етапі</span></h2></div><p class="lead" style="max-width:420px">Жодних «зайвих» ремонтів: ви знаєте, що робимо і скільки це коштує, ще до початку робіт.</p></div>
     <ol class="steps">
       ${[
         ['Заявка', 'Залиште номер на сайті, зателефонуйте або напишіть у месенджер — менеджер погодить зручний час.'],
         ['Діагностика і кошторис', 'Перед ремонтом завжди діагностуємо авто й узгоджуємо кошторис і перелік робіт.'],
         ['Ремонт', 'Сучасне обладнання, кваліфіковані майстри, оригінальні запчастини або перевірені аналоги — на ваш вибір.'],
         ['Видача з гарантією', 'Отримуєте авто, документи на виконані роботи та гарантію на роботи й комплектуючі.'],
-      ].map(([t, p], i) => `<li class="step reveal" data-delay="${i}"><div class="step__num"><b>${i + 1}</b></div><h3>${t}</h3><p>${p}</p></li>`).join('')}
+      ].map(([t, p], i) => `<li class="step reveal" data-delay="${i}"><span class="step__num">0${i + 1}</span><h3>${t}</h3><p>${p}</p></li>`).join('')}
     </ol>
+    <div class="steps__cta"><button class="btn btn--primary btn--lg" type="button" ${bookAttrs()}>Почати із заявки${ic('arrow-right', 'btn__arrow')}</button><span>або телефонуйте: <a href="tel:${s.slus.tel}">${s.slus.phone}</a></span></div>
   </div>
 </section>
 
-<section class="section section--paper" aria-labelledby="why-title">
+<section class="section" aria-labelledby="why-title">
   <div class="container">
-    <div class="section-head"><div class="section-head__text"><span class="eyebrow">Чому Auto Master</span><h2 class="h2" id="why-title">Сервіс, якому довіряють своє авто</h2></div></div>
+    <div class="section-head"><div class="section-head__text"><span class="eyebrow">Чому Auto Master</span><h2 class="h2" id="why-title">Сервіс, якому <span class="soft">довіряють своє авто</span></h2></div></div>
     <div class="bento">
-      <article class="tile tile--dark tile--span3 tile--wide-md reveal">${ic('award')}<h3>Спеціалізація — VAG і преміальні марки</h3><p>Знаємо особливості автомобілів концерну VAG, обслуговуємо преміальні бренди та multi-brand.</p><div class="tile__brands">${BRANDS_VAG.slice(0, 6).map((b) => `<span>${b}</span>`).join('')}<span>+ multi-brand</span></div></article>
-      <article class="tile tile--green tile--span3 reveal" data-delay="1">${ic('clock')}<div class="tile__big">7/7</div><h3>Працюємо щодня з 08:00 до 20:00</h3><p>Без вихідних — зручно заїхати до або після роботи.</p></article>
-      <article class="tile tile--span2 reveal">${ic('doc')}<h3>Прозорі ціни</h3><p>Кошторис до початку ремонту, документи після. Без «зайвих» робіт.</p></article>
-      <article class="tile tile--span2 reveal" data-delay="1">${ic('shield')}<h3>Гарантія на роботи</h3><p>А на куплені у нас запчастини — гарантія на комплектуючі та витратні матеріали.</p></article>
-      <article class="tile tile--span2 reveal" data-delay="2">${ic('check-circle')}<h3>Оригінал і аналоги</h3><p>Працюємо з великими постачальниками оригінальних запчастин та сумісних аналогів.</p></article>
-      <article class="tile tile--span3 reveal">${ic('users')}<h3>Сучасне обладнання та сертифіковані майстри</h3><p>Автомеханіки регулярно проходять курси навчання та підвищення кваліфікації — це швидша діагностика й надійніший ремонт.</p></article>
-      <article class="tile tile--span3 reveal" data-delay="1">${ic('plug')}<h3>Гібриди та електромобілі</h3><p>Обслуговуємо авто зі звичайними та гібридними двигунами (HEV, mHEV, PHEV), а також електромобілі: Audi e-tron, VW ID.4, ID.6, Porsche Taycan.</p></article>
+      <article class="tile tile--photo tile--tall reveal">${pic('vag', { sizes: '(max-width:760px) 100vw, 420px' })}<div class="tile__cap">${ic('users')}<h3>Сучасне обладнання та сертифіковані майстри</h3><p>Автомеханіки регулярно проходять курси навчання та підвищення кваліфікації — це швидша діагностика й надійніший ремонт.</p></div></article>
+      <article class="tile tile--dark tile--wide reveal" data-delay="1">${ic('award')}<h3>Спеціалізація — VAG і преміальні марки</h3><p>Знаємо особливості автомобілів концерну VAG, обслуговуємо преміальні бренди та multi-brand.</p><div class="tile__brands">${BRANDS_VAG.slice(0, 6).map((b) => `<span>${b}</span>`).join('')}<span>+ multi-brand</span></div></article>
+      <article class="tile tile--green reveal">${ic('clock')}<div class="tile__big">7/7</div><h3>Працюємо щодня з 08:00 до 20:00</h3><p>Без вихідних — зручно заїхати до або після роботи.</p></article>
+      <article class="tile reveal" data-delay="1">${ic('doc')}<h3>Прозорі ціни</h3><p>Кошторис до початку ремонту, документи після. Без «зайвих» робіт.</p></article>
+      <article class="tile reveal">${ic('shield')}<h3>Гарантія на роботи</h3><p>А на куплені у нас запчастини — гарантія на комплектуючі та витратні матеріали.</p></article>
+      <article class="tile reveal" data-delay="1">${ic('check-circle')}<h3>Оригінал і аналоги</h3><p>Працюємо з великими постачальниками оригінальних запчастин та сумісних аналогів.</p></article>
+      <article class="tile tile--photo tile--wide2 reveal">${pic('lift', { sizes: '(max-width:760px) 100vw, 640px' })}<div class="tile__cap">${ic('plug')}<h3>Гібриди та електромобілі</h3><p>Обслуговуємо авто зі звичайними та гібридними двигунами (HEV, mHEV, PHEV), а також електромобілі: Audi e-tron, VW ID.4, ID.6, Porsche Taycan.</p></div></article>
     </div>
   </div>
 </section>
 
-<section class="section" id="prices" aria-labelledby="price-title">
+<section class="section section--paper" id="prices" aria-labelledby="price-title">
   <div class="container">
     <div class="section-head"><div class="section-head__text"><span class="eyebrow">Прайс</span><h2 class="h2" id="price-title">Ціни на основні роботи</h2><p class="lead">Оберіть категорію — і запишіться в один клік з потрібного рядка.</p></div><a class="btn btn--ghost" href="${link('tsiny/')}">Повний прайс-лист${ic('arrow-right')}</a></div>
     <div class="tabs" role="tablist" aria-label="Категорії цін">
@@ -694,29 +729,31 @@ function homePage() {
         <p>Опишіть, що турбує, — підкажемо, яка діагностика потрібна, і зорієнтуємо за вартістю.</p>
         <ul class="pricecta__list">${['Комплектуючі для ТО в наявності', 'Кошторис — до початку робіт', 'Гарантія на роботи та запчастини'].map((t) => `<li>${ic('check')}${t}</li>`).join('')}</ul>
         <button class="btn btn--primary btn--block" type="button" ${bookAttrs()}>Отримати консультацію</button>
-        <a class="btn btn--ghost btn--block" href="tel:${s.slus.tel}">${ic('phone')}${s.slus.phone}</a>
+        <a class="btn btn--glass btn--block" href="tel:${s.slus.tel}">${ic('phone')}${s.slus.phone}</a>
       </aside>
     </div>
   </div>
 </section>
 
-<section class="section section--paper" aria-labelledby="extras-title">
+<section class="section" aria-labelledby="extras-title">
   <div class="container">
-    <div class="section-head"><div class="section-head__text"><span class="eyebrow">Додаткові послуги</span><h2 class="h2" id="extras-title">Залишайтеся мобільними, поки авто в ремонті</h2></div></div>
+    <div class="section-head"><div class="section-head__text"><span class="eyebrow">Додаткові послуги</span><h2 class="h2" id="extras-title">Залишайтеся мобільними, <span class="soft">поки авто в ремонті</span></h2></div></div>
     <div class="extras">
       <article class="extra extra--rent reveal">
+        <div class="extra__cars" aria-hidden="true"><figure>${pic('jetta', { sizes: '320px' })}<figcaption>VW Jetta MK6 USA</figcaption></figure><figure>${pic('passat', { sizes: '320px' })}<figcaption>VW Passat B7 USA</figcaption></figure></div>
         <span class="eyebrow">Підмінне авто</span>
         <h3>Оренда авто на час ремонту</h3>
         <div class="extra__price"><b>1000 грн</b><span>/ доба · мінімум 1 доба</span></div>
         <p>Сучасні авто на автоматі: VW Jetta MK6 USA та VW Passat B7 USA. Зареєстровані й застраховані (КАСКО, автоцивілка).</p>
         <div class="extra__chips">${['Від 22 років', 'Стаж від 2 років', 'Паспорт, права, ІПН'].map((t) => `<span class="chip">${ic('check')}${t}</span>`).join('')}</div>
-        <div class="extra__foot"><a class="btn btn--primary" href="${svcUrl('pidminne-avto')}">Умови оренди${ic('arrow-right')}</a><button class="btn btn--ghost" type="button" ${bookAttrs('Підмінне авто', 'slus')}>Забронювати</button></div>
+        <div class="extra__foot"><button class="btn btn--primary" type="button" ${bookAttrs('Підмінне авто', 'slus')}>Забронювати${ic('arrow-right', 'btn__arrow')}</button><a class="btn btn--ghost" href="${svcUrl('pidminne-avto')}">Умови оренди</a></div>
       </article>
       <article class="extra extra--conc reveal" data-delay="1">
+        <div class="extra__media" aria-hidden="true">${pic('b-used', { sizes: '(max-width:760px) 100vw, 560px' })}</div>
         <span class="eyebrow">Консьєрж-сервіс</span>
         <h3>Заберемо авто — і повернемо готовим</h3>
         <ol class="extra__steps">${['Приїжджаємо за авто за вказаною адресою', 'Доставляємо в наш сервісний центр', 'Проводимо огляд і ремонт — після погодження', 'Привозимо авто в зручне для вас місце'].map((t) => `<li>${t}</li>`).join('')}</ol>
-        <div class="extra__foot"><a class="btn btn--dark" href="${svcUrl('konsierzh-servis')}">Детальніше${ic('arrow-right')}</a><button class="btn btn--ghost" type="button" ${bookAttrs('Консьєрж-сервіс', 'slus')}>Замовити</button></div>
+        <div class="extra__foot"><button class="btn btn--primary" type="button" ${bookAttrs('Консьєрж-сервіс', 'slus')}>Замовити${ic('arrow-right', 'btn__arrow')}</button><a class="btn btn--glass" href="${svcUrl('konsierzh-servis')}">Детальніше</a></div>
       </article>
     </div>
   </div>
@@ -755,7 +792,7 @@ ${reviewsSection(homeReviews, { title: 'Що кажуть клієнти', lead:
 <section class="section" aria-labelledby="blog-title">
   <div class="container">
     <div class="section-head"><div class="section-head__text"><span class="eyebrow">Блог</span><h2 class="h2" id="blog-title">Корисні поради від майстрів</h2></div><a class="btn btn--ghost" href="${link('blog/')}">Усі статті${ic('arrow-right')}</a></div>
-    <div class="posts posts--home">${postCards(posts.slice(9, 14), true)}</div>
+    <div class="posts posts--home">${postCards([posts[0], posts[11], posts[7]])}</div>
   </div>
 </section>
 
@@ -765,17 +802,26 @@ ${contactSection()}`;
 }
 
 function postCards(list, feature = false) {
-  return list.map((p, i) => `<a class="post${feature && i === 0 ? ' post--feature' : ''} reveal" data-delay="${i % 3}" href="${p.url}" data-cat="${esc(p.cat)}">
-  <span class="post__cat">${esc(p.cat.charAt(0) + p.cat.slice(1).toLowerCase())}</span>
-  <h3>${esc(p.title)}</h3>
-  <p>${esc(p.excerpt.replace(/\s*\.\.\.$/, '…').replace(/,\.\.\.$/, '…'))}</p>
-  <span class="link-arrow">Читати статтю${ic('arrow-up-right')}</span>
-</a>`).join('');
+  return list.map((p, i) => { const f = feature && i === 0; return `<a class="post${f ? ' post--feature' : ''} reveal" data-delay="${i % 3}" href="${p.url}" data-cat="${esc(p.cat)}">
+  <div class="post__media">${pic(p.img, { sizes: f ? '(max-width:760px) 100vw, 720px' : '(max-width:760px) 100vw, 400px' })}<span class="post__cat">${esc(p.cat.charAt(0) + p.cat.slice(1).toLowerCase())}</span></div>
+  <div class="post__body">
+    <h3>${esc(p.title)}</h3>
+    <p>${esc(p.excerpt.replace(/\s*\.\.\.$/, '…').replace(/,\.\.\.$/, '…'))}</p>
+    <span class="link-arrow">Читати статтю${ic('arrow-up-right')}</span>
+  </div>
+</a>`; }).join('');
 }
 
 /* ------------------------------------------------------------------ */
 /* SERVICE DETAIL                                                      */
 /* ------------------------------------------------------------------ */
+const pheroMedia = (name) => name ? `<div class="phero__media" aria-hidden="true">${pic(name, { eager: true, sizes: '(max-width:760px) 760px, 1280px' })}</div>` : '';
+const SVC_IMG = {
+  'tekhnichne-obsluhovuvannia': ['hood', 'engine'], 'kompiuterna-diahnostyka': ['b-checkengine', 'diag'], 'kompleksna-diahnostyka': ['diag', 'b-used'],
+  'kuzovnyi-remont': ['b-crash', 'body'], 'farbuvannia-avto': ['b-polish', 'paint'], 'remont-akpp': ['engine', 'lift'], shynomontazh: ['b-pothole', 'b-suspension'],
+  avtomyika: ['b-wash', 'b-paintcheck'], deteilinh: ['b-paintcheck', 'b-polish'], 'pidminne-avto': ['yard', null], 'konsierzh-servis': ['b-used', 'yard'],
+  'yurydychnym-osobam': ['lift', 'vag'], 'pryhin-avto-zi-ssha': ['dent', 'body'],
+};
 function servicePage(sv) {
   const shop = SITE.shops[sv.shop];
   const revs = reviews(sv.reviews);
@@ -791,7 +837,8 @@ function servicePage(sv) {
   ].filter(Boolean);
 
   const body = `
-<section class="phero" aria-labelledby="svc-h1">
+<section class="phero phero--photo" aria-labelledby="svc-h1">
+  ${pheroMedia((SVC_IMG[sv.slug] || [])[0])}
   <div class="container phero__inner">
     ${crumbs(items)}
     <div class="phero__grid">
@@ -832,6 +879,7 @@ ${sv.symptoms ? `<section class="section section--tight" aria-labelledby="sym-ti
       <h2 class="h2" id="inc-title">${sv.includesTitle}</h2>
       ${sv.note ? `<p class="lead">${sv.note}</p>` : ''}
       <button class="btn btn--primary" type="button" ${bookAttrs(sv.name, sv.shop)}>Записатися${ic('arrow-right', 'btn__arrow')}</button>
+      ${(SVC_IMG[sv.slug] || [])[1] ? `<figure class="split__photo reveal">${pic(SVC_IMG[sv.slug][1], { sizes: '(max-width:1060px) 100vw, 480px' })}</figure>` : ''}
     </div>
     <ol class="numlist">${sv.includes.map(([b, p]) => `<li class="reveal"><div><b>${b}</b><p>${p}</p></div></li>`).join('')}</ol>
   </div>
@@ -854,7 +902,7 @@ ${sv.twoCols ? `<section class="section section--paper" aria-labelledby="two-tit
 ${sv.cars ? `<section class="section section--paper" aria-labelledby="cars-title">
   <div class="container">
     <div class="section-head"><div class="section-head__text"><span class="eyebrow">Автопарк</span><h2 class="h2" id="cars-title">Доступні авто</h2></div></div>
-    <div class="cars">${sv.cars.map((c, i) => `<article class="car reveal" data-delay="${i}"><h3>${c.name}</h3><dl>${c.specs.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span class="car__price">${c.price}</span><button class="btn btn--primary btn--sm" type="button" ${bookAttrs(`Підмінне авто: ${c.name}`, 'slus')}>Забронювати</button></div></article>`).join('')}</div>
+    <div class="cars">${sv.cars.map((c, i) => `<article class="car car--photo reveal" data-delay="${i}"><div class="car__media">${pic(['jetta', 'passat'][i], { sizes: '(max-width:760px) 100vw, 600px', alt: c.name })}</div><h3>${c.name}</h3><dl>${c.specs.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span class="car__price">${c.price}</span><button class="btn btn--primary btn--sm" type="button" ${bookAttrs(`Підмінне авто: ${c.name}`, 'slus')}>Забронювати</button></div></article>`).join('')}</div>
   </div>
 </section>
 <section class="section" aria-labelledby="cond-title">
@@ -875,7 +923,7 @@ ${sv.checklist ? `<section class="section section--tight" aria-labelledby="chk-t
 ${sv.why ? `<section class="section section--dark" aria-labelledby="why-title">
   <div class="container">
     <div class="section-head"><div class="section-head__text"><span class="eyebrow">Чому ми</span><h2 class="h2" id="why-title">Переваги Auto Master</h2></div><button class="btn btn--primary" type="button" ${bookAttrs(sv.name, sv.shop)}>Записатися</button></div>
-    <div class="bento">${sv.why.map(([b, p], i) => `<article class="tile tile--dark ${i % 3 === 0 ? 'tile--span3' : 'tile--span3'} reveal" data-delay="${i % 2}" style="background:var(--ink-2);border-color:rgba(255,255,255,.08)">${ic(['award', 'users', 'shield', 'check-circle'][i % 4])}<h3>${b}</h3><p>${p}</p></article>`).join('')}</div>
+    <div class="bento bento--plain">${sv.why.map(([b, p], i) => `<article class="tile tile--dark tile--glass reveal" data-delay="${i % 2}">${ic(['award', 'users', 'shield', 'check-circle'][i % 4])}<h3>${b}</h3><p>${p}</p></article>`).join('')}</div>
   </div>
 </section>` : ''}
 
@@ -921,7 +969,8 @@ ${ctaBand({ title: `${sv.name}: запишіться зараз`, text: `Зал�
 function catalogPage() {
   const total = catalog.reduce((a, c) => a + c.items.length, 0);
   const body = `
-<section class="phero" aria-labelledby="cat-h1">
+<section class="phero phero--photo" aria-labelledby="cat-h1">
+  ${pheroMedia('lift')}
   <div class="container phero__inner">
     ${crumbs([['Послуги', 'poslugy/']])}
     <div class="phero__grid">
@@ -968,7 +1017,8 @@ ${ctaBand({ title: 'Не впевнені, яка послуга потрібн�
 /* ------------------------------------------------------------------ */
 function pricePage() {
   const body = `
-<section class="phero" aria-labelledby="pr-h1">
+<section class="phero phero--photo" aria-labelledby="pr-h1">
+  ${pheroMedia('hood')}
   <div class="container phero__inner">
     ${crumbs([['Ціни', 'tsiny/']])}
     <div class="phero__grid">
@@ -1008,15 +1058,19 @@ function aboutPage() {
 <section class="phero" aria-labelledby="ab-h1">
   <div class="container phero__inner">
     ${crumbs([['Про нас', 'pro-nas/']])}
-    <div class="phero__grid" style="align-items:center">
-      <div class="phero__content on-dark">
-        <span class="eyebrow">Про автосервіс</span>
-        <h1 class="h1" id="ab-h1">Auto Master — мережа автосервісів, що будує довгі стосунки з клієнтами</h1>
-        <p class="lead">Ми прагнемо забезпечити кожного клієнта якісним обслуговуванням і професійним ремонтом. Гарантуємо прозорість, оперативність і високий рівень сервісу.</p>
-        <div class="hero__cta"><button class="btn btn--primary btn--lg" type="button" ${bookAttrs()}>Записатися на сервіс</button><a class="btn btn--ghost btn--lg" href="${link('kontakty/')}">Контакти</a></div>
+    <div class="abhero">
+      <div class="abhero__top on-dark">
+        <div class="phero__content">
+          <span class="eyebrow">Про автосервіс</span>
+          <h1 class="h1" id="ab-h1">Auto Master — мережа автосервісів, що будує <span class="soft">довгі стосунки з клієнтами</span></h1>
+        </div>
+        <div class="abhero__side">
+          <p class="lead">Ми прагнемо забезпечити кожного клієнта якісним обслуговуванням і професійним ремонтом. Гарантуємо прозорість, оперативність і високий рівень сервісу.</p>
+          <div class="hero__cta"><button class="btn btn--primary btn--lg" type="button" ${bookAttrs()}>Записатися на сервіс</button><a class="btn btn--glass btn--lg" href="${link('kontakty/')}">Контакти</a></div>
+        </div>
       </div>
-      <figure class="figure reveal" style="aspect-ratio:1279/755">
-        <picture><source type="image/webp" srcset="${R}assets/img/team-720.webp 720w, ${R}assets/img/team-1280.webp 1280w" sizes="(max-width:1060px) 100vw, 560px"><img src="${R}assets/img/team-1280.jpg" width="1280" height="755" alt="Команда Auto Master біля автоцентру на Троєщині" fetchpriority="high"></picture>
+      <figure class="figure abhero__fig">
+        <picture><source type="image/webp" srcset="${R}assets/img/team-720.webp 720w, ${R}assets/img/team-1280.webp 1280w" sizes="(max-width:1060px) 100vw, 1240px"><img src="${R}assets/img/team-1280.jpg" width="1280" height="755" alt="Команда Auto Master біля автоцентру на Троєщині" fetchpriority="high"></picture>
         <figcaption>${ic('users')}Наша команда — понад 200 професіоналів</figcaption>
       </figure>
     </div>
@@ -1037,6 +1091,15 @@ function aboutPage() {
     <div class="section-head"><div class="section-head__text"><span class="eyebrow">Цінності компанії</span><h2 class="h2" id="val-title">На чому тримається сервіс</h2></div></div>
     <div class="values">
       ${[['users', 'Команда', 'Наш успіх — результат злагодженої роботи майстрів, консультантів і менеджерів.'], ['doc', 'Чесність', 'Надаємо детальну інформацію про всі послуги та вартість робіт.'], ['coffee', 'Комфорт', 'Онлайн-запис, швидке обслуговування та затишна зона очікування з ароматною кавою.'], ['trend', 'Розвиток', 'Регулярно підвищуємо кваліфікацію, впроваджуємо новітні технології та стандарти.'], ['award', 'Якість', 'Сучасне обладнання, якісні матеріали та гарантія на всі виконані роботи.']].map(([i, t, p], k) => `<article class="value reveal" data-delay="${k % 3}">${ic(i)}<h3>${t}</h3><p>${p}</p></article>`).join('')}
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" aria-labelledby="gal-title">
+  <div class="container">
+    <div class="section-head"><div class="section-head__text"><span class="eyebrow">Фото</span><h2 class="h2" id="gal-title">Сервіс <span class="soft">зсередини</span></h2></div></div>
+    <div class="gallery">
+      ${[['engine', 'Ремонт двигуна'], ['diag', 'Діагностика'], ['body', 'Кузовний ремонт'], ['lift', 'Роботи на підйомнику'], ['hood', 'Обслуговування'], ['vag', 'Майстри мережі']].map(([n, c], i) => `<figure class="gallery__item gallery__item--${i + 1} reveal" data-delay="${i % 3}">${pic(n, { sizes: '(max-width:760px) 100vw, 420px', alt: c })}<figcaption>${c}</figcaption></figure>`).join('')}
     </div>
   </div>
 </section>
@@ -1062,9 +1125,13 @@ function aboutPage() {
 <section class="section" aria-labelledby="b2b-title">
   <div class="container">
     <div class="promo reveal">
-      <div class="promo__price"><small>Для бізнесу</small>B2B</div>
-      <div><h2 id="b2b-title">Працюємо з фізичними та юридичними особами</h2><p>Великий, середній та малий бізнес довіряє нам обслуговування свого автопарку: планові ТО, ремонт, оригінальні запчастини, індивідуальний розрахунок.</p></div>
-      <a class="btn btn--primary" href="${svcUrl('yurydychnym-osobam')}">Умови для бізнесу${ic('arrow-right')}</a>
+      <div class="promo__body">
+        <div class="promo__price"><small>Для бізнесу</small>B2B</div>
+        <h2 id="b2b-title">Працюємо з фізичними та юридичними особами</h2>
+        <p>Великий, середній та малий бізнес довіряє нам обслуговування свого автопарку: планові ТО, ремонт, оригінальні запчастини, індивідуальний розрахунок.</p>
+        <div class="promo__cta"><a class="btn btn--primary" href="${svcUrl('yurydychnym-osobam')}">Умови для бізнесу${ic('arrow-right', 'btn__arrow')}</a></div>
+      </div>
+      <div class="promo__media" aria-hidden="true">${pic('vag', { sizes: '(max-width:1060px) 100vw, 560px' })}</div>
     </div>
   </div>
 </section>
@@ -1084,7 +1151,8 @@ function contactsPage() {
     <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><a class="btn btn--primary btn--sm" href="tel:${x.tel}">${ic('phone')}Подзвонити</a><button class="btn btn--ghost btn--sm" type="button" ${bookAttrs('', k)}>Записатися</button>${msgr(k)}</div>
   </article>`; };
   const body = `
-<section class="phero" aria-labelledby="ct-h1">
+<section class="phero phero--photo" aria-labelledby="ct-h1">
+  ${pheroMedia('yard')}
   <div class="container phero__inner">
     ${crumbs([['Контакти', 'kontakty/']])}
     <div class="phero__grid">
@@ -1114,7 +1182,8 @@ ${ctaBand({ source: 'contacts-cta' })}`;
 function blogPage() {
   const cats = [...new Set(posts.map((p) => p.cat))];
   const body = `
-<section class="phero" aria-labelledby="bl-h1">
+<section class="phero phero--photo" aria-labelledby="bl-h1">
+  ${pheroMedia('b-timing')}
   <div class="container phero__inner">
     ${crumbs([['Блог', 'blog/']])}
     <div class="phero__content on-dark"><span class="eyebrow">Блог</span><h1 class="h1" id="bl-h1">Блог для автолюбителів і професіоналів</h1><p class="lead" style="max-width:720px">Статті, поради щодо ремонту та корисна інформація для автомобілістів від майстрів Auto Master.</p></div>
@@ -1126,7 +1195,7 @@ function blogPage() {
       <button class="tab js-blog-filter" type="button" aria-pressed="true" aria-selected="true" data-cat="">Усі</button>
       ${cats.map((c) => `<button class="tab js-blog-filter" type="button" aria-pressed="false" data-cat="${esc(c)}">${esc(c.charAt(0) + c.slice(1).toLowerCase())}</button>`).join('')}
     </div>
-    <div class="posts">${postCards(posts)}</div>
+    <div class="posts">${postCards(posts, true)}</div>
   </div>
 </section>
 ${ctaBand({ source: 'blog-cta', title: 'Знайшли симптом у своєму авто?', text: 'Не відкладайте — запишіться на діагностику. Майстер пояснить причину й вартість ремонту до початку робіт.' })}`;
@@ -1135,7 +1204,8 @@ ${ctaBand({ source: 'blog-cta', title: 'Знайшли симптом у сво�
 
 function vacanciesPage() {
   const body = `
-<section class="phero" aria-labelledby="vc-h1">
+<section class="phero phero--photo" aria-labelledby="vc-h1">
+  ${pheroMedia('vag')}
   <div class="container phero__inner">
     ${crumbs([['Вакансії', 'vakansii/']])}
     <div class="phero__grid">
@@ -1176,7 +1246,7 @@ function privacyPage() {
 }
 
 function notFoundPage() {
-  const body = `<section class="section"><div class="container notfound"><div><div class="notfound__code">404</div><h1 class="h2" style="margin-top:12px">Сторінку не знайдено</h1><p class="lead" style="margin:16px auto 28px;max-width:520px">Можливо, її перенесли. Знайдіть потрібну послугу через пошук або поверніться на головну.</p><div class="hero__cta" style="justify-content:center"><a class="btn btn--primary" href="${link('')}">На головну</a><button class="btn btn--ghost js-search-open" type="button">${ic('search')}Пошук послуги</button></div></div></div></section>`;
+  const body = `<section class="section section--dark notfound-wrap"><div class="container notfound"><div><div class="notfound__code">404</div><h1 class="h2" style="margin-top:12px">Сторінку не знайдено</h1><p class="lead" style="margin:16px auto 28px;max-width:520px">Можливо, її перенесли. Знайдіть потрібну послугу через пошук або поверніться на головну.</p><div class="hero__cta" style="justify-content:center"><a class="btn btn--primary" href="${link('')}">На головну</a><button class="btn btn--ghost js-search-open" type="button">${ic('search')}Пошук послуги</button></div></div></div></section>`;
   return layout({ path: '404.html', title: 'Сторінку не знайдено | Auto Master', description: 'Сторінку не знайдено.', body, noindex: true });
 }
 
