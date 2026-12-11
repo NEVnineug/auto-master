@@ -1,0 +1,584 @@
+[
+ {
+  "title": "Технічне обслуговування",
+  "items": [
+   {
+    "name": "Технічне обслуговування",
+    "orig": "https://auto-master.in.ua/uk/tehnichne-obslugovuvannia/"
+   },
+   {
+    "name": "Заміна моторної оливи",
+    "orig": "https://auto-master.in.ua/uk/oil/"
+   },
+   {
+    "name": "Заміна масляного фільтра",
+    "orig": "https://auto-master.in.ua/uk/zamina-maslyanogo-filtra/"
+   },
+   {
+    "name": "Заміна салоного фільтра",
+    "orig": "https://auto-master.in.ua/uk/zamina-salonnogo-filtra/"
+   },
+   {
+    "name": "Заміна антифризу (охолоджуючої рідини)",
+    "orig": "https://auto-master.in.ua/uk/zamina-antyfryzu/"
+   },
+   {
+    "name": "Обслуговування дизельних авто",
+    "orig": "https://auto-master.in.ua/uk/obslugovuvannya-dyzelnyh-avto/"
+   },
+   {
+    "name": "Заміна комплекту ГРМ",
+    "orig": "https://auto-master.in.ua/uk/komplekt-grm/"
+   },
+   {
+    "name": "Заміна мастила в АКПП",
+    "orig": "https://auto-master.in.ua/uk/zamina-mastyla-v-akpp/"
+   },
+   {
+    "name": "Заміна оливи редуктора",
+    "orig": "https://auto-master.in.ua/uk/zamina-mastyla-u-reduktori/"
+   }
+  ]
+ },
+ {
+  "title": "Діагностика авто",
+  "items": [
+   {
+    "name": "Комп’ютерна діагностика автомобіля",
+    "orig": "https://auto-master.in.ua/uk/kompyuterna-diagnostyka-avtomobilya/"
+   },
+   {
+    "name": "Комплексна діагностика авто перед купівлею",
+    "orig": "https://auto-master.in.ua/uk/kompleksna-diagnostika/"
+   },
+   {
+    "name": "Діагностика ходової частини",
+    "orig": "https://auto-master.in.ua/uk/diagnostika-hodovoyi-chastini/"
+   },
+   {
+    "name": "Діагностика і ремонт двигуна",
+    "orig": "https://auto-master.in.ua/uk/engine/"
+   },
+   {
+    "name": "Діагностика та ремонт коробки передач",
+    "orig": "https://auto-master.in.ua/uk/diagnostyka-ta-remont-akpp-cziny-kyyiv/"
+   },
+   {
+    "name": "Діагностика системи запалювання",
+    "orig": "https://auto-master.in.ua/uk/diagnostyka-zapalennya/"
+   }
+  ]
+ },
+ {
+  "title": "Автоелектрика",
+  "items": [
+   {
+    "name": "Діагностика та ремонт автоелектрики",
+    "orig": "https://auto-master.in.ua/uk/avtoelectrik/"
+   },
+   {
+    "name": "Комп’ютерна діагностика автомобіля",
+    "orig": "https://auto-master.in.ua/uk/kompyuterna-diagnostyka-avtomobilya/"
+   },
+   {
+    "name": "Прошивка та адаптація блоків керування",
+    "orig": "https://auto-master.in.ua/uk/pereproshivka/"
+   },
+   {
+    "name": "Прошивка ДВЗ (stage 1, stage 2, stage 3)",
+    "orig": "https://auto-master.in.ua/uk/proshyvka-dvs/"
+   },
+   {
+    "name": "Прошивка АКПП (adblue, egr, dpf)",
+    "orig": "https://auto-master.in.ua/uk/proshivka-akpp-adblue-egr-dpf-2/"
+   },
+   {
+    "name": "Активація прихованих опцій та встановлення додаткових функцій на автомобілі VAG",
+    "orig": "https://auto-master.in.ua/uk/vstanovlennya-dodatkovyh-opczij/"
+   },
+   {
+    "name": "Встановлення мультимедіа в автомобіль",
+    "orig": "https://auto-master.in.ua/uk/vstanovlennya-multymedia-v-avtomobil/"
+   },
+   {
+    "name": "Заміна ламп на світлодіодні",
+    "orig": "https://auto-master.in.ua/uk/zamina-lamp/"
+   },
+   {
+    "name": "Встановлення камери заднього виду",
+    "orig": "https://auto-master.in.ua/uk/vstanovlennya-kamery-zadnogo-vydu/"
+   },
+   {
+    "name": "Калібрування радару",
+    "orig": "https://auto-master.in.ua/uk/kalibruvannya-radara/"
+   },
+   {
+    "name": "Встановлення додаткового обладнання на авто (фари, кермо, ліхтарі)",
+    "orig": "https://auto-master.in.ua/uk/ustanovka-dopolnitelnogo-oborudovaniya-na-avto-fary-rul-fonari/"
+   },
+   {
+    "name": "Українізація",
+    "orig": "https://auto-master.in.ua/uk/ukrayinizacziya/"
+   },
+   {
+    "name": "Русифікація та прошивка штатної магнітоли авто",
+    "orig": "https://auto-master.in.ua/uk/rusyfikacziya-ta-proshyvka-shtatnoyi-magnitoly-avto/"
+   },
+   {
+    "name": "Встановлення круїз контролю",
+    "orig": "https://auto-master.in.ua/uk/vstanovlennya-kruyiz-kontrolyu/"
+   }
+  ]
+ },
+ {
+  "title": "Двигун",
+  "items": [
+   {
+    "name": "Діагностика і ремонт двигуна",
+    "orig": "https://auto-master.in.ua/uk/engine/"
+   },
+   {
+    "name": "Діагностика двигуна ендоскопом",
+    "orig": "https://auto-master.in.ua/uk/dignostika-endoskopom/"
+   },
+   {
+    "name": "Капітальний ремонт двигуна",
+    "orig": "https://auto-master.in.ua/uk/kapremontdvs/"
+   },
+   {
+    "name": "Заміна комплекту ГРМ",
+    "orig": "https://auto-master.in.ua/uk/komplekt-grm/"
+   },
+   {
+    "name": "Замір компресії двигуна",
+    "orig": "https://auto-master.in.ua/uk/zamir-kompresiyi/"
+   },
+   {
+    "name": "Заміна свічок запалювання",
+    "orig": "https://auto-master.in.ua/uk/zamina-svichok/"
+   },
+   {
+    "name": "Заміна двомасового маховика",
+    "orig": "https://auto-master.in.ua/uk/zam-na-dvomasovogo-mahovika/"
+   },
+   {
+    "name": "Заміна сальників клапанів (з/без зняття головки)",
+    "orig": "https://auto-master.in.ua/uk/zamina-salnykiv-klapaniv/"
+   },
+   {
+    "name": "Заміна шківа колінвала",
+    "orig": "https://auto-master.in.ua/uk/zamina-shkiva/"
+   },
+   {
+    "name": "Чищення паливних форсунок",
+    "orig": "https://auto-master.in.ua/uk/chystka-palyvnykh-forsunok/"
+   },
+   {
+    "name": "Регулювання клапанів",
+    "orig": "https://auto-master.in.ua/uk/regulirovka/"
+   },
+   {
+    "name": "Чистка клапанів горіховою стружкою",
+    "orig": "https://auto-master.in.ua/uk/chystka-klapaniv-gorihovoyu-struzhkoyu/"
+   }
+  ]
+ },
+ {
+  "title": "Ходова система",
+  "items": [
+   {
+    "name": "Діагностика ходової частини",
+    "orig": "https://auto-master.in.ua/uk/diagnostika-hodovoyi-chastini/"
+   },
+   {
+    "name": "Ремонт ходової у Києві",
+    "orig": "https://auto-master.in.ua/uk/remont-hodovoyi-u-kyyevi/"
+   },
+   {
+    "name": "Розвал-сходження коліс",
+    "orig": "https://auto-master.in.ua/uk/razval/"
+   },
+   {
+    "name": "Калібрування пневмопідвіски",
+    "orig": "https://auto-master.in.ua/uk/kalibruvannya-pnevmopidvisky/"
+   },
+   {
+    "name": "Ремонт пневмопідвіски",
+    "orig": "https://auto-master.in.ua/uk/remont-pnevmopidvisky/"
+   }
+  ]
+ },
+ {
+  "title": "Коробка передач (АКПП,МКПП,DSG)",
+  "items": [
+   {
+    "name": "Ремонт АКПП",
+    "orig": "https://auto-master.in.ua/uk/remont-akpp/"
+   },
+   {
+    "name": "Заміна мастила в АКПП",
+    "orig": "https://auto-master.in.ua/uk/zamina-mastyla-v-akpp/"
+   },
+   {
+    "name": "Заміна мастила в коробці передач",
+    "orig": "https://auto-master.in.ua/uk/zamina-olii-v-korobtsi-peredach/"
+   },
+   {
+    "name": "Діагностика та ремонт коробки передач",
+    "orig": "https://auto-master.in.ua/uk/diagnostyka-ta-remont-akpp-cziny-kyyiv/"
+   },
+   {
+    "name": "Заміна комплекту зчеплення DSG",
+    "orig": "https://auto-master.in.ua/uk/zamina-komplektu-zcheplennya-dsg/"
+   },
+   {
+    "name": "Ремонт мехатроніка DSG",
+    "orig": "https://auto-master.in.ua/uk/remont-mehatronika-dsg/"
+   }
+  ]
+ },
+ {
+  "title": "Гальмівна система",
+  "items": [
+   {
+    "name": "Ремонт гальмівної системи",
+    "orig": "https://auto-master.in.ua/uk/break/"
+   },
+   {
+    "name": "Заміна гальмівних колодок",
+    "orig": "https://auto-master.in.ua/uk/zamina-kolodok/"
+   },
+   {
+    "name": "Заміна гальмівних дисків",
+    "orig": "https://auto-master.in.ua/uk/zamina-galmivnyh-dyskiv/"
+   },
+   {
+    "name": "Ремонт гальмівного шлангу",
+    "orig": "https://auto-master.in.ua/uk/remont-shlangu/"
+   },
+   {
+    "name": "Заміна гальмівного барабана",
+    "orig": "https://auto-master.in.ua/uk/zamina-barabana/"
+   },
+   {
+    "name": "Заміна гальмівної рідини",
+    "orig": "https://auto-master.in.ua/uk/zamina-galmivnoyi-ridyny/"
+   },
+   {
+    "name": "Перевірка гальмівної рідини",
+    "orig": "https://auto-master.in.ua/uk/perevirka-galm-ridyny/"
+   },
+   {
+    "name": "Заміна ступичного підшипника",
+    "orig": "https://auto-master.in.ua/uk/zam-na-stupichnogo-p-dshipnika/"
+   }
+  ]
+ },
+ {
+  "title": "Кермове управління",
+  "items": [
+   {
+    "name": "Діагностика кермового управління",
+    "orig": "https://auto-master.in.ua/uk/diagnostyka-kerma/"
+   },
+   {
+    "name": "Ремонт гідропідсилювача керма",
+    "orig": "https://auto-master.in.ua/uk/remont-g-drop-dsilyuvacha-kerma/"
+   },
+   {
+    "name": "Ремонт рульової рейки",
+    "orig": "https://auto-master.in.ua/uk/remont-rulovoyi-rejky/"
+   },
+   {
+    "name": "Заміна рульових тяг і наконечників",
+    "orig": "https://auto-master.in.ua/uk/zamina-rulovih-tyg/"
+   }
+  ]
+ },
+ {
+  "title": "Система кондиціонування",
+  "items": [
+   {
+    "name": "Діагностика та ремонт автокондиціонера",
+    "orig": "https://auto-master.in.ua/uk/remont-avtokondyczionera/"
+   },
+   {
+    "name": "Діагностика системи охолодження",
+    "orig": "https://auto-master.in.ua/uk/oholodzhennya/"
+   },
+   {
+    "name": "Заправка кондиціонера",
+    "orig": "https://auto-master.in.ua/uk/conditioner/"
+   },
+   {
+    "name": "Заміна антифризу (охолоджуючої рідини)",
+    "orig": "https://auto-master.in.ua/uk/zamina-antyfryzu/"
+   },
+   {
+    "name": "Ремонт та заміна компресора кондиціонера",
+    "orig": "https://auto-master.in.ua/uk/remont-kompresora/"
+   },
+   {
+    "name": "Антибактеріальне чищення кондиціонера",
+    "orig": "https://auto-master.in.ua/uk/chistka-kondiczionera/"
+   }
+  ]
+ },
+ {
+  "title": "Система опалення",
+  "items": [
+   {
+    "name": "Ремонт системи опалення",
+    "orig": "https://auto-master.in.ua/uk/remont-opalennya/"
+   },
+   {
+    "name": "Промивання радіатора печі",
+    "orig": "https://auto-master.in.ua/uk/promyvannya-radiatora/"
+   }
+  ]
+ },
+ {
+  "title": "Кузовні роботи",
+  "items": [
+   {
+    "name": "Кузовний ремонт авто",
+    "orig": "https://auto-master.in.ua/uk/kuzovnyj-remont-avtomobilya/"
+   },
+   {
+    "name": "Фарбування авто",
+    "orig": "https://auto-master.in.ua/uk/painting/"
+   },
+   {
+    "name": "Відновлення авто після ДТП",
+    "orig": "https://auto-master.in.ua/uk/rihtovka/"
+   },
+   {
+    "name": "Ремонт бамперу",
+    "orig": "https://auto-master.in.ua/uk/remont-bampera/"
+   },
+   {
+    "name": "Ремонт алюмінієвих деталей",
+    "orig": "https://auto-master.in.ua/uk/remont-alyuminiya/"
+   },
+   {
+    "name": "Заміна лобового скла",
+    "orig": "https://auto-master.in.ua/uk/glass/"
+   },
+   {
+    "name": "Полірування авто",
+    "orig": "https://auto-master.in.ua/uk/polirovka/"
+   },
+   {
+    "name": "Ремонт автомобільних панорам та люків",
+    "orig": "https://auto-master.in.ua/uk/remont-avtomob-lnih-panoram-ta-lyuk-v/"
+   },
+   {
+    "name": "Ремонт пластику",
+    "orig": "https://auto-master.in.ua/uk/remont-plastika/"
+   },
+   {
+    "name": "Рихтування лонжеронів",
+    "orig": "https://auto-master.in.ua/uk/rihtuvannya-lonzheroniv/"
+   },
+   {
+    "name": "Рихтування даху",
+    "orig": "https://auto-master.in.ua/uk/rihtuvannya-dahu/"
+   },
+   {
+    "name": "Рихтування крил і задніх панелей",
+    "orig": "https://auto-master.in.ua/uk/rihtuvanniy-kryl-zadnih-panelej/"
+   },
+   {
+    "name": "Заміна дверей",
+    "orig": "https://auto-master.in.ua/uk/zamina-dverej/"
+   },
+   {
+    "name": "Заміна бампера",
+    "orig": "https://auto-master.in.ua/uk/zamina-bampera/"
+   },
+   {
+    "name": "Рихтовка порогів",
+    "orig": "https://auto-master.in.ua/uk/rihtuvannyi-porogiv/"
+   },
+   {
+    "name": "Рихтування дверей",
+    "orig": "https://auto-master.in.ua/uk/rihtuvannya-dverey/"
+   },
+   {
+    "name": "Заміна крил",
+    "orig": "https://auto-master.in.ua/uk/zamina-kryl/"
+   },
+   {
+    "name": "Заміна даху, чверті, лонжеронів, задньої панелі",
+    "orig": "https://auto-master.in.ua/uk/zamina-dahu-chverti-lonzheroniv-zadnoi-paneli/"
+   },
+   {
+    "name": "Відновлення геометрії кузова",
+    "orig": "https://auto-master.in.ua/uk/vidnovlennya-geometrii-kuzova/"
+   },
+   {
+    "name": "Ремонт авто зі США",
+    "orig": "https://auto-master.in.ua/uk/avto-usa/"
+   }
+  ]
+ },
+ {
+  "title": "Шиномонтаж /АвтоМийка",
+  "items": [
+   {
+    "name": "Шиномонтаж",
+    "orig": "https://auto-master.in.ua/uk/shinomontazh/"
+   },
+   {
+    "name": "Балансування коліс",
+    "orig": "https://auto-master.in.ua/uk/balansuvannya-kolis/"
+   },
+   {
+    "name": "Автомийка",
+    "orig": "https://auto-master.in.ua/uk/avtomyjka-u-kyyevi/"
+   },
+   {
+    "name": "Хімчистка авто",
+    "orig": "https://auto-master.in.ua/uk/himchystka/"
+   }
+  ]
+ },
+ {
+  "title": "Фарбування авто",
+  "items": [
+   {
+    "name": "Фарбування авто",
+    "orig": "https://auto-master.in.ua/uk/painting/"
+   },
+   {
+    "name": "Фарбування камуфляж ЗСУ",
+    "orig": "https://auto-master.in.ua/uk/farbuvannya-kamuflyazh-zsu/"
+   },
+   {
+    "name": "Фарбування дверей",
+    "orig": "https://auto-master.in.ua/uk/farbuvannya-dverey/"
+   },
+   {
+    "name": "Фарбування порогів авто",
+    "orig": "https://auto-master.in.ua/uk/farbuvannya-porogiv-avto/"
+   },
+   {
+    "name": "Фарбування даху",
+    "orig": "https://auto-master.in.ua/uk/farbuvannya-dahu/"
+   },
+   {
+    "name": "Локальне фарбування",
+    "orig": "https://auto-master.in.ua/uk/lokalne-farbuvannya/"
+   },
+   {
+    "name": "Фарбування бампера",
+    "orig": "https://auto-master.in.ua/uk/farbuvannya-bampera/"
+   },
+   {
+    "name": "Фарбування отворів",
+    "orig": "https://auto-master.in.ua/uk/farbuvannya-otvoriv/"
+   },
+   {
+    "name": "Фарбування пластику салону",
+    "orig": "https://auto-master.in.ua/uk/farbuvannya-plastiku-salonu/"
+   },
+   {
+    "name": "Фарбування крил авто",
+    "orig": "https://auto-master.in.ua/uk/farbuvannya-kril-avto/"
+   }
+  ]
+ },
+ {
+  "title": "Фари",
+  "items": [
+   {
+    "name": "Відновлення фар",
+    "orig": "https://auto-master.in.ua/uk/vidnovlenny-far/"
+   },
+   {
+    "name": "Полірування фар",
+    "orig": "https://auto-master.in.ua/uk/poliruvannya-far/"
+   }
+  ]
+ },
+ {
+  "title": "Поліровка",
+  "items": [
+   {
+    "name": "Полірування автомобіля",
+    "orig": "https://auto-master.in.ua/uk/polirovka/"
+   },
+   {
+    "name": "Полірування авто нанокерамікою",
+    "orig": "https://auto-master.in.ua/uk/poliruvannya-avto-keramika/"
+   },
+   {
+    "name": "Видалення подряпин",
+    "orig": "https://auto-master.in.ua/udalenie-czarapin/"
+   }
+  ]
+ },
+ {
+  "title": "Відновлення безпеки",
+  "items": [
+   {
+    "name": "Відновлення безпеки авто",
+    "orig": "https://auto-master.in.ua/uk/airbag/"
+   },
+   {
+    "name": "Відновлення подушок безпеки SRS",
+    "orig": "https://auto-master.in.ua/uk/vidnovennyi-podushek-srs/"
+   }
+  ]
+ },
+ {
+  "title": "Інші послуги",
+  "items": [
+   {
+    "name": "Ремонт броньованої техніки",
+    "orig": "https://auto-master.in.ua/uk/bronirovannaya/"
+   },
+   {
+    "name": "Підмінне авто",
+    "orig": "https://auto-master.in.ua/uk/podmennoe-auto/"
+   },
+   {
+    "name": "Консьєрж — сервіс",
+    "orig": "https://auto-master.in.ua/uk/konsyerzh-servis/"
+   },
+   {
+    "name": "Розрахунок по бартеру",
+    "orig": "https://auto-master.in.ua/uk/rozrahunok-po-barteru/"
+   },
+   {
+    "name": "Обслуговування юридичних осіб",
+    "orig": "https://auto-master.in.ua/uk/company/"
+   },
+   {
+    "name": "Промивання двигуна",
+    "orig": "https://auto-master.in.ua/uk/promyvannya-dvyguna/"
+   },
+   {
+    "name": "Шумоізоляція авто",
+    "orig": "https://auto-master.in.ua/uk/shumoizolyatsiya-avto/"
+   },
+   {
+    "name": "Фарбування дисків",
+    "orig": "https://auto-master.in.ua/uk/farbuvannya-diskiv/"
+   },
+   {
+    "name": "Промивання радіатора",
+    "orig": "https://auto-master.in.ua/uk/moyka-radiatoriv/"
+   }
+  ]
+ },
+ {
+  "title": "Детейлінг",
+  "items": [
+   {
+    "name": "Детейлінг",
+    "orig": "https://auto-master.in.ua/uk/deteyling/"
+   }
+  ]
+ }
+]
